@@ -2,313 +2,1315 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Mortgage Assistant | Quantum Workspace</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--navy:#14243b;--navy2:#1d3554;--ink:#1e293b;--muted:#718096;--line:#e7edf4;--bg:#f5f7fb;--white:#fff;--teal:#159b91;--gold:#d6a64f;--blue:#4776c8;--green:#198754;--orange:#d8892b;--red:#c94c4c;--shadow:0 12px 35px rgba(25,45,75,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#d9e4f1;padding:25px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#25b4a5,#d6a64f);display:grid;place-items:center;color:white;font-weight:900;font-size:18px}.brand strong{display:block;color:white;font-size:15px;letter-spacing:.2px}.brand small{color:#9eb0c5;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#8296ad;padding:13px 12px 8px}.nav button{width:100%;border:0;background:transparent;color:#c6d2e0;padding:11px 12px;border-radius:10px;text-align:left;display:flex;gap:12px;align-items:center;font-size:13px;margin:2px 0}.nav button:hover,.nav button.active{background:#29415f;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid #30445e;padding:17px 9px 0;font-size:11px;color:#9eb0c5;line-height:1.6}.profile{display:flex;align-items:center;gap:10px;margin-top:13px;color:white}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#d5e8e6;color:#176a66;font-weight:800}.main{flex:1;min-width:0}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.topright{display:flex;align-items:center;gap:16px}.search{background:#f5f7fa;border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:230px;font-size:12px;outline:none}.iconbtn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 11px;color:#526174}.content{padding:30px 34px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;gap:20px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--teal);font-weight:800}.welcome h1{font-size:26px;margin:6px 0 5px;letter-spacing:-.7px}.welcome p{color:var(--muted);font-size:13px;margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:#34445a;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}.btn.primary{background:var(--navy2);border-color:var(--navy2);color:white}.btn.teal{background:var(--teal);border-color:var(--teal);color:white}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.stat,.panel,.tablepanel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:18px 19px}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.staticon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#edf4fb;font-size:15px}.statnum{font-size:27px;font-weight:800;margin:10px 0 3px;letter-spacing:-1px}.statfoot{font-size:10px;color:var(--muted)}.positive{color:var(--green)}.dashboardgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:17px}.panel{padding:19px;margin-bottom:17px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:10px}.panelhead h2{font-size:14px;margin:0}.sub{font-size:10px;color:var(--muted);margin-top:4px}.linkbtn{border:0;background:transparent;color:var(--teal);font-size:11px;font-weight:800}.loans{width:100%;border-collapse:collapse;font-size:11px}.loans th{text-align:left;color:#8390a1;font-weight:700;font-size:10px;padding:10px 8px;border-bottom:1px solid var(--line)}.loans td{padding:13px 8px;border-bottom:1px solid #eff2f6;vertical-align:middle}.loans tr:last-child td{border-bottom:0}.borrower{font-weight:750;color:#27374d}.loanid{display:block;color:#9aa5b3;font-size:9px;margin-top:3px}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}.pill.amber{background:#fff5e7;color:#a96b16}.pill.green{background:#eaf7ef;color:#187346}.pill.blue{background:#edf3ff;color:#4269b0}.pill.gray{background:#f0f2f5;color:#667386}.dot{width:5px;height:5px;border-radius:50%;background:currentColor}.task{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #eff2f6}.task:last-child{border:0}.taskcheck{width:17px;height:17px;border:1.5px solid #cbd5e1;border-radius:5px;flex-shrink:0;margin-top:1px}.taskcheck.done{background:var(--teal);border-color:var(--teal);color:white;display:grid;place-items:center;font-size:11px}.tasktitle{font-size:11px;font-weight:700}.taskmeta{font-size:9px;color:var(--muted);margin-top:4px}.tag{font-size:9px;color:#9b6a21;background:#fff6e9;border-radius:5px;padding:4px 6px;margin-left:auto;height:max-content}.activity{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eff2f6}.activity:last-child{border:0}.activityicon{width:28px;height:28px;border-radius:9px;background:#edf6f5;display:grid;place-items:center;font-size:13px;flex-shrink:0}.activity strong{font-size:10px}.activity p{font-size:10px;color:var(--muted);margin:3px 0 0;line-height:1.45}.activity time{font-size:9px;color:#a0aab7;margin-left:auto;white-space:nowrap}.view{display:none}.view.active{display:block}.sectiontitle{font-size:23px;margin:4px 0 6px}.sectiondesc{font-size:12px;color:var(--muted);margin:0 0 20px}.widepanel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}.filterrow{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.filterrow input,.filterrow select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:11px;background:white;color:#46566b}.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.kancol{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:210px}.kanhead{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:12px}.kanitem{background:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:9px;font-size:11px;cursor:grab;user-select:none;transition:box-shadow .15s,transform .15s,border-color .15s}.kanitem:active{cursor:grabbing}.kanitem.dragging{opacity:.45;transform:scale(.98)}.kancol.dragover{background:#edf7f6;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.kanitem strong{display:block;margin-bottom:5px}.kanitem small{color:var(--muted);font-size:9px}.chatlayout{display:grid;grid-template-columns:1fr 1fr;gap:17px}.phone{max-width:440px;margin:auto;background:#e9eee9;border-radius:18px;border:8px solid #263b4d;overflow:hidden;box-shadow:var(--shadow)}.phonehead{background:#17685f;color:white;padding:13px;display:flex;align-items:center;gap:9px;font-size:12px}.phonebody{padding:15px;min-height:340px;background-color:#e9eee9;background-image:radial-gradient(#d5ded7 1px,transparent 1px);background-size:18px 18px}.bubble{max-width:88%;padding:10px 12px;border-radius:11px;font-size:11px;line-height:1.5;margin-bottom:10px;box-shadow:0 1px 2px #0001}.bubble.bot{background:white;border-top-left-radius:3px}.bubble.user{background:#d9f5d2;margin-left:auto;border-top-right-radius:3px}.chatinput{display:flex;background:white;padding:9px;gap:7px}.chatinput input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;padding:9px 12px;font-size:11px}.chatinput button{border:0;background:var(--teal);color:white;border-radius:50%;width:34px;height:34px}.featurelist{display:grid;gap:12px}.feature{display:flex;gap:11px;padding:13px;border:1px solid var(--line);border-radius:10px}.featureicon{width:32px;height:32px;border-radius:9px;background:#edf4fb;display:grid;place-items:center}.feature strong{font-size:11px}.feature p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.5}.reportcards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.reportcard{padding:17px;border:1px solid var(--line);border-radius:12px}.reportcard strong{font-size:12px}.reportcard p{font-size:10px;color:var(--muted);line-height:1.5}.notice{padding:12px 14px;background:#fff8eb;border:1px solid #f3e3c5;color:#876125;border-radius:10px;font-size:10px;line-height:1.5;margin-top:15px}.toast{position:fixed;bottom:22px;right:22px;background:#14243b;color:white;padding:12px 16px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:10}.mobilemenu{display:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:#d9e4f1;padding:25px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}
+.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#25b4a5,#d6a64f);display:grid;place-items:center;color:white;font-weight:900;font-size:18px}
+.brand strong{display:block;color:white;font-size:15px;letter-spacing:.2px}
+.brand small{color:#9eb0c5;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#8296ad;padding:13px 12px 8px}
+.nav button{width:100%;border:0;background:transparent;color:#c6d2e0;padding:11px 12px;border-radius:10px;text-align:left;display:flex;gap:12px;align-items:center;font-size:13px;margin:2px 0}
+.nav button:hover,.nav button.active{background:#29415f;color:#fff}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.sidebottom{margin-top:auto;border-top:1px solid #30445e;padding:17px 9px 0;font-size:11px;color:#9eb0c5;line-height:1.6}
+.profile{display:flex;align-items:center;gap:10px;margin-top:13px;color:white}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#d5e8e6;color:#176a66;font-weight:800}
+.main{flex:1;min-width:0}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb b{color:var(--ink)}
+.topright{display:flex;align-items:center;gap:16px}
+.search{background:#f5f7fa;border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:230px;font-size:12px;outline:none}
+.iconbtn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 11px;color:#526174}
+.content{padding:30px 34px;max-width:1500px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;gap:20px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--teal);font-weight:800}
+.welcome h1{font-size:26px;margin:6px 0 5px;letter-spacing:-.7px}
+.welcome p{color:var(--muted);font-size:13px;margin:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:white;color:#34445a;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}
+.btn.primary{background:var(--navy2);border-color:var(--navy2);color:white}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:white}
+.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.stat,.panel,.tablepanel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.stat{padding:18px 19px}
+.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.staticon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#edf4fb;font-size:15px}
+.statnum{font-size:27px;font-weight:800;margin:10px 0 3px;letter-spacing:-1px}
+.statfoot{font-size:10px;color:var(--muted)}
+.positive{color:var(--green)}
+.dashboardgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:17px}
+.panel{padding:19px;margin-bottom:17px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:10px}
+.panelhead h2{font-size:14px;margin:0}
+.sub{font-size:10px;color:var(--muted);margin-top:4px}
+.linkbtn{border:0;background:transparent;color:var(--teal);font-size:11px;font-weight:800}
+.loans{width:100%;border-collapse:collapse;font-size:11px}
+.loans th{text-align:left;color:#8390a1;font-weight:700;font-size:10px;padding:10px 8px;border-bottom:1px solid var(--line)}
+.loans td{padding:13px 8px;border-bottom:1px solid #eff2f6;vertical-align:middle}
+.loans tr:last-child td{border-bottom:0}
+.borrower{font-weight:750;color:#27374d}
+.loanid{display:block;color:#9aa5b3;font-size:9px;margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}
+.pill.amber{background:#fff5e7;color:#a96b16}
+.pill.green{background:#eaf7ef;color:#187346}
+.pill.blue{background:#edf3ff;color:#4269b0}
+.pill.gray{background:#f0f2f5;color:#667386}
+.dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.task{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #eff2f6}
+.task:last-child{border:0}
+.taskcheck{width:17px;height:17px;border:1.5px solid #cbd5e1;border-radius:5px;flex-shrink:0;margin-top:1px}
+.taskcheck.done{background:var(--teal);border-color:var(--teal);color:white;display:grid;place-items:center;font-size:11px}
+.tasktitle{font-size:11px;font-weight:700}
+.taskmeta{font-size:9px;color:var(--muted);margin-top:4px}
+.tag{font-size:9px;color:#9b6a21;background:#fff6e9;border-radius:5px;padding:4px 6px;margin-left:auto;height:max-content}
+.activity{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eff2f6}
+.activity:last-child{border:0}
+.activityicon{width:28px;height:28px;border-radius:9px;background:#edf6f5;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.activity strong{font-size:10px}
+.activity p{font-size:10px;color:var(--muted);margin:3px 0 0;line-height:1.45}
+.activity time{font-size:9px;color:#a0aab7;margin-left:auto;white-space:nowrap}
+.view{display:none}
+.view.active{display:block}
+.sectiontitle{font-size:23px;margin:4px 0 6px}
+.sectiondesc{font-size:12px;color:var(--muted);margin:0 0 20px}
+.widepanel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}
+.filterrow{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.filterrow input,.filterrow select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:11px;background:white;color:#46566b}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.kancol{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:210px}
+.kanhead{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:12px}
+.kanitem{background:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:9px;font-size:11px;cursor:grab;user-select:none;transition:box-shadow .15s,transform .15s,border-color .15s}
+.kanitem:active{cursor:grabbing}
+.kanitem.dragging{opacity:.45;transform:scale(.98)}
+.kancol.dragover{background:#edf7f6;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.kanitem strong{display:block;margin-bottom:5px}
+.kanitem small{color:var(--muted);font-size:9px}
+.chatlayout{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.phone{max-width:440px;margin:auto;background:#e9eee9;border-radius:18px;border:8px solid #263b4d;overflow:hidden;box-shadow:var(--shadow)}
+.phonehead{background:#17685f;color:white;padding:13px;display:flex;align-items:center;gap:9px;font-size:12px}
+.phonebody{padding:15px;min-height:340px;background-color:#e9eee9;background-image:radial-gradient(#d5ded7 1px,transparent 1px);background-size:18px 18px;max-height:480px;overflow-y:auto}
+.bubble{max-width:88%;padding:10px 12px;border-radius:11px;font-size:11px;line-height:1.5;margin-bottom:10px;box-shadow:0 1px 2px #0001;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.bot{background:white;border-top-left-radius:3px}
+.bubble.user{background:#d9f5d2;margin-left:auto;border-top-right-radius:3px}
+.chatinput{display:flex;background:white;padding:9px;gap:7px}
+.chatinput input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;padding:9px 12px;font-size:11px}
+.chatinput input:disabled{opacity:.6}
+.chatinput button{border:0;background:var(--teal);color:white;border-radius:50%;width:34px;height:34px}
+.chatinput button:disabled{opacity:.5;cursor:wait}
+.featurelist{display:grid;gap:12px}
+.feature{display:flex;gap:11px;padding:13px;border:1px solid var(--line);border-radius:10px}
+.featureicon{width:32px;height:32px;border-radius:9px;background:#edf4fb;display:grid;place-items:center}
+.feature strong{font-size:11px}
+.feature p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.reportcards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.reportcard{padding:17px;border:1px solid var(--line);border-radius:12px}
+.reportcard strong{font-size:12px}
+.reportcard p{font-size:10px;color:var(--muted);line-height:1.5}
+.notice{padding:12px 14px;background:#fff8eb;border:1px solid #f3e3c5;color:#876125;border-radius:10px;font-size:10px;line-height:1.5;margin-top:15px}
+.toast{position:fixed;bottom:22px;right:22px;background:#14243b;color:white;padding:12px 16px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:110}
+.mobilemenu{display:none}
 @media(max-width:1050px){.sidebar{width:215px}.content{padding:24px}.stats{grid-template-columns:repeat(2,1fr)}.dashboardgrid{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr;gap:15px}.rightcol .panel{height:max-content}}
 @media(max-width:720px){.sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:8;transition:.25s}.sidebar.open{left:0}.topbar{padding:0 15px;height:62px}.content{padding:20px 14px}.search{width:145px}.mobilemenu{display:inline-block}.welcome{display:block}.welcome .actions{margin-top:15px}.stats{gap:9px}.stat{padding:14px}.statnum{font-size:23px}.rightcol{display:block}.loans{min-width:650px}.tablewrap{overflow:auto}.chatlayout{grid-template-columns:1fr}.kanban{grid-template-columns:1fr}.reportcards{grid-template-columns:1fr}.topright{gap:7px}}
-.modalback{display:none;position:fixed;inset:0;background:rgba(13,28,46,.48);z-index:20;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modalbox{width:min(560px,100%);max-height:85vh;overflow:auto;background:white;border-radius:16px;box-shadow:0 24px 80px #10243d40}.modalhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}.modalhead h3{font-size:15px;margin:0}.modalcontent{padding:20px;font-size:12px;line-height:1.6}.modalfoot{padding:0 20px 18px;display:flex;justify-content:flex-end;gap:8px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detailitem{padding:11px;border:1px solid var(--line);border-radius:9px}.detailitem small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.7px}.detailitem b{display:block;margin-top:4px;font-size:11px}.modalcontent input,.modalcontent select,.modalcontent textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;margin:4px 0 10px}.modalcontent label{font-size:10px;font-weight:700;color:#65748a}.modalcontent .btn{margin:5px 5px 0 0}@media(max-width:520px){.detailgrid{grid-template-columns:1fr}}
-#authGate{position:fixed;inset:0;z-index:100;background:#f5f7fb;display:flex;align-items:center;justify-content:center;padding:20px}#authCard{width:min(420px,100%);background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}#authCard h1{font-size:22px;margin:0 0 8px;color:var(--navy)}#authCard p{font-size:12px;color:var(--muted);line-height:1.6}#authCard label{display:block;font-size:11px;font-weight:700;margin:13px 0 6px}#authCard input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px}#authMessage{color:#b42318;min-height:18px;font-size:11px}#mainWorkspace[hidden]{display:none!important}.authbar{display:flex;gap:8px;align-items:center}.authbar button{font-size:10px;padding:7px 9px}.leadformgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.leadformgrid label{display:block;font-size:10px;font-weight:700;color:#65748a}.leadformgrid input,.leadformgrid select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;margin:4px 0 8px;font:inherit}.leadtable{width:100%;border-collapse:collapse;font-size:11px}.leadtable th,.leadtable td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.leadtable th{color:var(--muted)}@media(max-width:520px){.leadformgrid{grid-template-columns:1fr}}
+.modalback{display:none;position:fixed;inset:0;background:rgba(13,28,46,.48);z-index:20;align-items:center;justify-content:center;padding:18px}
+.modalback.show{display:flex}
+.modalbox{width:min(560px,100%);max-height:85vh;overflow:auto;background:white;border-radius:16px;box-shadow:0 24px 80px #10243d40}
+.modalhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.modalhead h3{font-size:15px;margin:0}
+.modalcontent{padding:20px;font-size:12px;line-height:1.6}
+.modalfoot{padding:0 20px 18px;display:flex;justify-content:flex-end;gap:8px}
+.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detailitem{padding:11px;border:1px solid var(--line);border-radius:9px}
+.detailitem small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.7px}
+.detailitem b{display:block;margin-top:4px;font-size:11px}
+.modalcontent input,.modalcontent select,.modalcontent textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;margin:4px 0 10px}
+.modalcontent label{font-size:10px;font-weight:700;color:#65748a}
+.modalcontent .btn{margin:5px 5px 0 0}
+@media(max-width:520px){.detailgrid{grid-template-columns:1fr}}
+#authGate{position:fixed;inset:0;z-index:100;background:#f5f7fb;display:flex;align-items:center;justify-content:center;padding:20px}
+#authCard{width:min(420px,100%);background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+#authCard h1{font-size:22px;margin:0 0 8px;color:var(--navy)}
+#authCard p{font-size:12px;color:var(--muted);line-height:1.6}
+#authCard label{display:block;font-size:11px;font-weight:700;margin:13px 0 6px}
+#authCard input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px}
+#authMessage{color:#b42318;min-height:18px;font-size:11px}
+#mainWorkspace[hidden]{display:none!important}
+.authbar{display:flex;gap:8px;align-items:center}
+.authbar button{font-size:10px;padding:7px 9px}
+.leadformgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.leadformgrid label{display:block;font-size:10px;font-weight:700;color:#65748a}
+.leadformgrid input,.leadformgrid select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;margin:4px 0 8px;font:inherit}
+.leadtable{width:100%;border-collapse:collapse;font-size:11px}
+.leadtable th,.leadtable td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.leadtable th{color:var(--muted)}
+@media(max-width:520px){.leadformgrid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<div id="authGate"><div id="authCard"><div class="brandmark" style="margin-bottom:16px">Q</div><h1>Mortgage Assistant</h1><p>Inicia sesión para acceder al workspace administrativo.</p><form id="authForm"><label for="authEmail">Correo electrónico</label><input autocomplete="username" id="authEmail" required="" type="email"/><label for="authPassword">Contraseña</label><input autocomplete="current-password" id="authPassword" required="" type="password"/><button class="btn primary" style="width:100%;margin-top:16px" type="submit">Iniciar sesión</button><div id="authMessage" role="alert"></div></form><p style="font-size:10px">El acceso depende de los usuarios autorizados en Supabase Auth.</p></div></div>
-<div hidden="" id="mainWorkspace">
-<div class="app">
-<aside class="sidebar" id="sidebar">
-<div class="brand"><div class="brandmark">Q</div><div><strong>Mortgage Assistant</strong><small>Quantum workspace</small></div></div>
-<div class="navlabel">Workspace</div>
-<nav class="nav">
-<button class="active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
-<button data-view="loans"><span class="ico">▤</span> Préstamos</button>
-<button data-view="tasks"><span class="ico">✓</span> Tareas y seguimientos</button>
-<button data-view="conditions"><span class="ico">☷</span> Condiciones</button>
-<button data-view="bot"><span class="ico">✧</span> Bot de Briniely <span class="pill" style="margin-left:auto;background:#285c58;color:#b8eee5">Privado</span></button>
-<div class="navlabel">Control</div>
-<button data-view="reports"><span class="ico">▥</span> Reportes</button>
-<button data-view="activity"><span class="ico">◷</span> Historial de actividad</button>
-<button data-view="settings"><span class="ico">⚙</span> Configuración</button>
-</nav>
-<div class="sidebottom">Panel administrativo<br/>Conectado a Airtable · Solo lectura.
-  <div class="profile"><div class="avatar">M</div><div><b style="font-size:11px">Mariana</b><div style="font-size:9px;color:#9eb0c5">Administradora</div></div></div>
-</div>
-</aside>
-<main class="main">
-<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="iconbtn mobilemenu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="crumb">Quantum Workspace  /  <b id="crumb">Dashboard</b></div></div><div class="topright"><input class="search" id="globalSearch" oninput="searchLoans(this.value)" placeholder="⌕  Buscar préstamo o cliente..."/><button class="iconbtn" onclick="showNotifications()">♧</button><div class="avatar">M</div><button class="iconbtn" onclick="logoutUser()" title="Cerrar sesión">Salir</button></div></header>
-<div class="content">
-<section class="view active" id="dashboard">
-<div class="welcome"><div><div class="eyebrow">Lunes · Centro de operaciones</div><h1>Buenos días, Mariana</h1><p id="syncStatus">Conectando con Airtable de forma segura…</p></div><div class="actions"><button class="btn" onclick="syncAirtable(true)">↻ Actualizar datos</button><button class="btn" onclick="exportReport()">↓ Exportar reporte</button><button class="btn primary" onclick="openView('tasks')">＋ Nueva tarea</button></div></div>
-<div class="stats">
-<div class="stat"><div class="stathead">Préstamos activos <span class="staticon">▤</span></div><div class="statnum" id="statLoans">—</div><div class="statfoot">Archivos en seguimiento</div></div>
-<div class="stat"><div class="stathead">Tareas pendientes <span class="staticon">✓</span></div><div class="statnum" id="statConditions">—</div><div class="statfoot"><span class="positive">4 prioritarias</span> requieren atención</div></div>
-<div class="stat"><div class="stathead">Condiciones abiertas <span class="staticon">▧</span></div><div class="statnum" id="statWaiting">—</div><div class="statfoot">Seguimientos no completados</div></div>
-<div class="stat"><div class="stathead">Actualizaciones hoy <span class="staticon">↗</span></div><div class="statnum" id="statActivity">—</div><div class="statfoot">Actividad registrada</div></div>
-</div>
-<div class="dashboardgrid">
-<div>
-<div class="panel"><div class="panelhead"><div><h2>Préstamos recientes</h2><div class="sub">Vista rápida de archivos activos</div></div><button class="linkbtn" onclick="openView('loans')">Ver todos →</button></div>
-<div class="tablewrap"><table class="loans" id="loanTable"><thead><tr><th>BORROWER / LOAN ID</th><th>ESTADO</th><th>PRÓXIMO SEGUIMIENTO</th><th>RESPONSABLE</th></tr></thead><tbody id="dashboardLoansBody"><tr><td colspan="4">Cargando préstamos de Airtable…</td></tr></tbody></table></div>
-</div>
-<div class="panel"><div class="panelhead"><div><h2>Actividad reciente</h2><div class="sub">Últimos movimientos registrados</div></div><button class="linkbtn" onclick="openView('activity')">Ver historial →</button></div>
-<div id="dashboardActivity"><p class="sub">Cargando historial…</p></div></div>
-</div>
-<div class="rightcol">
-<div class="panel"><div class="panelhead"><div><h2>Prioridades</h2><div class="sub">Lo que requiere seguimiento</div></div><span class="pill amber" id="openPriorityCount">— abiertas</span></div>
-<div id="dashboardPriorities"><p class="sub">Cargando próximos seguimientos…</p></div><button class="linkbtn" onclick="openView('tasks')" style="padding:12px 0 0">Ir a tareas →</button>
-</div>
-<div class="panel"><div class="panelhead"><div><h2>Briniely · Bot</h2><div class="sub">Canal de comunicación planeado</div></div><span class="pill gray">No conectado</span></div>
-<div style="display:flex;gap:10px;align-items:center;margin:13px 0"><div class="staticon" style="background:#e8f7f1;color:#16845b">◉</div><div><b style="font-size:11px">WhatsApp Business</b><div class="sub">Canal principal previsto</div></div></div>
-<div style="display:flex;gap:10px;align-items:center;margin:13px 0"><div class="staticon">▣</div><div><b style="font-size:11px">SMS</b><div class="sub">Canal alternativo previsto</div></div></div>
-<button class="btn" onclick="openView('bot')" style="width:100%;margin-top:5px">Ver experiencia del bot</button>
-</div>
-</div>
-</div>
-</section>
-<section class="view" id="loans"><div class="eyebrow">Workspace / archivos</div><h1 class="sectiontitle">Préstamos</h1><p class="sectiondesc">Consulta los archivos y sus próximos seguimientos.</p><div class="widepanel"><div class="filterrow"><input id="loanSearch" oninput="searchLoans(this.value)" placeholder="Buscar borrower o Loan ID..."/><select id="loanStatus"><option value="">Todos los estados</option><option value="En proceso">En proceso</option><option value="Condicional">Condicional</option><option value="Aplicación pendiente">Aplicación pendiente</option></select><button class="btn" onclick="applyLoanFilters()">Filtrar</button></div><div class="tablewrap"><table class="loans" id="loanTable2"><thead><tr><th>BORROWER / LOAN ID</th><th>ESTADO</th><th>PRÓXIMO SEGUIMIENTO</th><th>RESPONSABLE</th><th>ACCIÓN</th></tr></thead><tbody id="loansBody"><tr><td colspan="5">Cargando préstamos…</td></tr></tbody></table></div></div></section>
 
-<section class="view" id="tasks"><div class="eyebrow">Workspace / organización</div><h1 class="sectiontitle">Tareas y seguimientos</h1><p class="sectiondesc">Organiza lo que debes hacer, lo que estás esperando y lo que ya completaste.</p><div class="widepanel"><div class="panelhead"><h2>Tablero de tareas</h2></div><div id="followupBoard"><p class="sub">Los seguimientos se muestran desde las condiciones registradas en Airtable. Todavía no existe una tabla independiente de tareas.</p><div id="followupItems"></div></div></div></section>
-<section class="view" id="conditions"><div class="eyebrow">Workspace / underwriting</div><h1 class="sectiontitle">Condiciones</h1><p class="sectiondesc">Seguimiento interno de requisitos. La condición original del lender debe conservarse.</p><div class="widepanel"><div class="filterrow"><input id="conditionSearch" oninput="filterConditions()" placeholder="Buscar condición o borrower..."/><select id="conditionOwner" onchange="filterConditions()"><option value="">Todos los responsables</option><option>Mariana</option><option>Briniely</option><option>Borrower</option><option>Processor</option></select><select id="conditionStatus" onchange="filterConditions()"><option value="">Todos los estados</option><option>Pendiente</option><option>Esperando</option><option>Solicitadas</option><option>Recibida para revisar</option><option>Completada internamente</option></select></div><div class="notice">Vista de solo lectura. El texto y los estados se cargan desde Airtable; esta página no modifica condiciones ni registros.</div><table class="loans" style="margin-top:12px"><thead><tr><th>PRÉSTAMO</th><th>CONDICIÓN / DOCUMENTO</th><th>RESPONSABLE</th><th>SEGUIMIENTO</th></tr></thead><tbody id="conditionsBody"><tr><td colspan="4">Cargando condiciones…</td></tr></tbody></table></div></section>
-<section class="view" id="bot"><div class="eyebrow">Comunicación / Briniely</div><h1 class="sectiontitle">Bot de Briniely</h1><p class="sectiondesc">Asistente privado de Briniely. Desde este panel puedes probar preguntas; el envío y recepción por WhatsApp se activarán al conectar la cuenta autorizada.</p><div class="chatlayout"><div class="widepanel"><div class="panelhead"><div><h2>Vista previa de WhatsApp</h2><div class="sub">Conversación ilustrativa</div></div><span class="pill gray">Demo local</span></div><div class="phone"><div class="phonehead"><div class="avatar" style="background:#d8eee8">Q</div><div><b>Bot de Briniely</b><div style="font-size:9px;opacity:.8">asistente de Briniely</div></div></div><div class="phonebody" id="chatbody"><div class="bubble bot">¡Hola, Briniely! Soy tu Mortgage Assistant. Puedes preguntarme por cualquier préstamo, documentos pendientes o las tareas de Mariana.</div><div class="bubble user">¿Cómo va el file de Galvis?</div><div class="bubble bot">Según la información de ejemplo:<br/>• Motivation Letter preparado.<br/>• Attachments subidos a ARIVE.<br/>• HomeTap: documentación pendiente.<br/><br/>¿Quieres consultar otro file?</div></div><div class="chatinput"><input id="chatmsg" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Escribe una pregunta..."/><button onclick="sendChat()">➤</button></div></div></div><div class="widepanel"><div class="panelhead"><h2>Qué podrá hacer el bot</h2></div><div class="featurelist"><div class="feature"><div class="featureicon">⌕</div><div><strong>Responder preguntas libres</strong><p>“¿Qué falta para Maria Fernanda?” o “Dame el resumen de hoy”.</p></div></div><div class="feature"><div class="featureicon">↗</div><div><strong>Enviar alertas automáticas</strong><p>Notificar cuando se registre un cambio importante o llegue un documento.</p></div></div><div class="feature"><div class="featureicon">▤</div><div><strong>Resumen diario</strong><p>Enviar a Briniely las tareas completadas, pendientes y asuntos que requieren decisión.</p></div></div><div class="feature"><div class="featureicon">🔒</div><div><strong>Acceso protegido</strong><p>Verificar quién escribe y limitar los datos sensibles que se pueden compartir por mensaje.</p></div></div></div><div class="notice"><b>Único canal previsto: WhatsApp de Briniely.</b> Para activarlo necesitaremos autorizar su número de WhatsApp Business y configurar la conexión segura. El chat de prueba del panel consulta la función mortgage-chat; por ahora no envía mensajes reales.</div></div></div></section>
-<section class="view" id="reports"><div class="eyebrow">Control / productividad</div><h1 class="sectiontitle">Reportes</h1><p class="sectiondesc">Resúmenes para que Briniely reciba la información sin entrar al panel.</p><div class="reportcards"><div class="reportcard"><strong>Resumen diario</strong><p>Qué completó Mariana, qué sigue pendiente y qué está esperando respuesta.</p><button class="btn" onclick="showDailySummary()">Ver ejemplo</button></div><div class="reportcard"><strong>Alertas importantes</strong><p>Appraisal, documentos críticos, fechas límite y cambios de estado.</p><button class="btn" onclick="showAlertSettings()">Configurar después</button></div><div class="reportcard"><strong>Actividad por préstamo</strong><p>Historial de actualizaciones con fecha, responsable y detalle.</p><button class="btn" onclick="openView('activity')">Ver historial</button></div></div><div class="notice">Los datos de préstamos, condiciones e historial se leen desde Airtable. El envío automático a Briniely todavía no está conectado.</div></section>
-<section class="view" id="activity"><div class="eyebrow">Control / auditoría</div><h1 class="sectiontitle">Historial de actividad</h1><p class="sectiondesc">Registro cronológico de los cambios y acciones del equipo.</p><div class="widepanel" id="activityList"><p class="sub">Cargando historial…</p></div></section>
-<section class="view" id="settings"><div class="eyebrow">Workspace / preferencias</div><h1 class="sectiontitle">Configuración</h1><p class="sectiondesc">Preferencias previstas para el espacio de trabajo.</p><div class="widepanel"><div class="featurelist"><div class="feature"><div class="featureicon">👤</div><div><strong>Usuarios y permisos</strong><p>Mariana administra el panel; Briniely consulta su información mediante su bot privado de WhatsApp.</p></div></div><div class="feature"><div class="featureicon">🔔</div><div><strong>Notificaciones</strong><p>Alertas individuales y resumen diario, con horarios configurables.</p></div></div><div class="feature"><div class="featureicon">🔐</div><div><strong>Privacidad y seguridad</strong><p>Acceso por roles, registro de actividad, protección de credenciales y datos sensibles.</p></div></div></div><div class="feature" style="margin-top:14px"><div class="featureicon">💾</div><div style="flex:1"><strong>Datos de esta computadora</strong><p>Las tareas y cambios de este prototipo se guardan en este navegador.</p><button class="btn" onclick="backupData()" style="margin-top:8px">Descargar copia de seguridad</button> <button class="btn" onclick="restoreDemo()" style="margin-top:8px">Restablecer datos de ejemplo</button></div></div>
-<div class="notice">Los leads se consultan en Supabase con autenticación. Préstamos, condiciones e historial se consultan en modo de solo lectura desde Airtable. No se muestran documentos ni datos financieros sensibles.</div></div></section>
+<body>
+
+<div id="authGate">
+  <div id="authCard">
+    <div class="brandmark" style="margin-bottom:16px">Q</div>
+    <h1>Mortgage Assistant</h1>
+    <p>Inicia sesión para acceder al workspace administrativo.</p>
+    <form id="authForm">
+      <label for="authEmail">Correo electrónico</label>
+      <input autocomplete="username" id="authEmail" required type="email"/>
+      <label for="authPassword">Contraseña</label>
+      <input autocomplete="current-password" id="authPassword" required type="password"/>
+      <button class="btn primary" style="width:100%;margin-top:16px" type="submit">Iniciar sesión</button>
+      <div id="authMessage" role="alert"></div>
+    </form>
+    <p style="font-size:10px">El acceso depende de los usuarios autorizados en Supabase Auth.</p>
+  </div>
+</div>
+
+<div hidden id="mainWorkspace">
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brandmark">Q</div>
+    <div><strong>Mortgage Assistant</strong><small>Quantum workspace</small></div>
+  </div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
+    <button data-view="loans"><span class="ico">▤</span> Préstamos</button>
+    <button data-view="tasks"><span class="ico">✓</span> Tareas y seguimientos</button>
+    <button data-view="conditions"><span class="ico">☷</span> Condiciones</button>
+    <button data-view="bot"><span class="ico">✧</span> Bot de Briniely <span class="pill" style="margin-left:auto;background:#285c58;color:#b8eee5">Privado</span></button>
+    <div class="navlabel">Control</div>
+    <button data-view="reports"><span class="ico">▥</span> Reportes</button>
+    <button data-view="activity"><span class="ico">◷</span> Historial de actividad</button>
+    <button data-view="settings"><span class="ico">⚙</span> Configuración</button>
+  </nav>
+  <div class="sidebottom">Panel administrativo<br/>Conectado a Airtable · Solo lectura.
+    <div class="profile">
+      <div class="avatar">M</div>
+      <div><b style="font-size:11px">Mariana</b><div style="font-size:9px;color:#9eb0c5">Administradora</div></div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="iconbtn mobilemenu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div class="crumb">Quantum Workspace / <b id="crumb">Dashboard</b></div>
+  </div>
+  <div class="topright">
+    <input class="search" id="globalSearch" oninput="searchLoans(this.value)" placeholder="⌕ Buscar préstamo o cliente..."/>
+    <button class="iconbtn" onclick="showNotifications()">♧</button>
+    <div class="avatar">M</div>
+    <button class="iconbtn" onclick="logoutUser()" title="Cerrar sesión">Salir</button>
+  </div>
+</header>
+
+<div class="content">
+
+<section class="view active" id="dashboard">
+  <div class="welcome">
+    <div>
+      <div class="eyebrow">Centro de operaciones</div>
+      <h1>Buenos días, Mariana</h1>
+      <p id="syncStatus">Conectando con Airtable de forma segura…</p>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="syncAirtable(true)">↻ Actualizar datos</button>
+      <button class="btn" onclick="exportReport()">↓ Exportar reporte</button>
+      <button class="btn primary" onclick="openView('tasks')">＋ Nueva tarea</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stathead">Préstamos activos <span class="staticon">▤</span></div><div class="statnum" id="statLoans">—</div><div class="statfoot">Archivos en seguimiento</div></div>
+    <div class="stat"><div class="stathead">Condiciones registradas <span class="staticon">✓</span></div><div class="statnum" id="statConditions">—</div><div class="statfoot">Condiciones en Airtable</div></div>
+    <div class="stat"><div class="stathead">Condiciones abiertas <span class="staticon">▧</span></div><div class="statnum" id="statWaiting">—</div><div class="statfoot">Seguimientos no completados</div></div>
+    <div class="stat"><div class="stathead">Actualizaciones registradas <span class="staticon">↗</span></div><div class="statnum" id="statActivity">—</div><div class="statfoot">Actividad registrada</div></div>
+  </div>
+
+  <div class="dashboardgrid">
+    <div>
+      <div class="panel">
+        <div class="panelhead">
+          <div><h2>Préstamos recientes</h2><div class="sub">Vista rápida de archivos activos</div></div>
+          <button class="linkbtn" onclick="openView('loans')">Ver todos →</button>
+        </div>
+        <div class="tablewrap">
+          <table class="loans" id="loanTable">
+            <thead><tr><th>BORROWER / LOAN ID</th><th>ESTADO</th><th>PRÓXIMO SEGUIMIENTO</th><th>RESPONSABLE</th></tr></thead>
+            <tbody id="dashboardLoansBody"><tr><td colspan="4">Cargando préstamos de Airtable…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelhead">
+          <div><h2>Actividad reciente</h2><div class="sub">Últimos movimientos registrados</div></div>
+          <button class="linkbtn" onclick="openView('activity')">Ver historial →</button>
+        </div>
+        <div id="dashboardActivity"><p class="sub">Cargando historial…</p></div>
+      </div>
+    </div>
+
+    <div class="rightcol">
+      <div class="panel">
+        <div class="panelhead">
+          <div><h2>Prioridades</h2><div class="sub">Lo que requiere seguimiento</div></div>
+          <span class="pill amber" id="openPriorityCount">— abiertas</span>
+        </div>
+        <div id="dashboardPriorities"><p class="sub">Cargando próximos seguimientos…</p></div>
+        <button class="linkbtn" onclick="openView('tasks')" style="padding:12px 0 0">Ir a tareas →</button>
+      </div>
+
+      <div class="panel">
+        <div class="panelhead">
+          <div><h2>Briniely · Bot</h2><div class="sub">Canal de comunicación planeado</div></div>
+          <span class="pill gray">No conectado</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin:13px 0">
+          <div class="staticon" style="background:#e8f7f1;color:#16845b">◉</div>
+          <div><b style="font-size:11px">WhatsApp Business</b><div class="sub">Canal principal previsto</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin:13px 0">
+          <div class="staticon">▣</div>
+          <div><b style="font-size:11px">SMS</b><div class="sub">Canal alternativo previsto</div></div>
+        </div>
+        <button class="btn" onclick="openView('bot')" style="width:100%;margin-top:5px">Ver experiencia del bot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="loans">
+  <div class="eyebrow">Workspace / archivos</div>
+  <h1 class="sectiontitle">Préstamos</h1>
+  <p class="sectiondesc">Consulta los archivos y sus próximos seguimientos.</p>
+  <div class="widepanel">
+    <div class="filterrow">
+      <input id="loanSearch" oninput="applyLoanFilters()" placeholder="Buscar borrower o Loan ID..."/>
+      <select id="loanStatus">
+        <option value="">Todos los estados</option>
+        <option value="En proceso">En proceso</option>
+        <option value="Condicional">Condicional</option>
+        <option value="Aplicación pendiente">Aplicación pendiente</option>
+      </select>
+      <button class="btn" onclick="applyLoanFilters()">Filtrar</button>
+    </div>
+    <div class="tablewrap">
+      <table class="loans" id="loanTable2">
+        <thead><tr><th>BORROWER / LOAN ID</th><th>ESTADO</th><th>PRÓXIMO SEGUIMIENTO</th><th>RESPONSABLE</th><th>ACCIÓN</th></tr></thead>
+        <tbody id="loansBody"><tr><td colspan="5">Cargando préstamos…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="tasks">
+  <div class="eyebrow">Workspace / organización</div>
+  <h1 class="sectiontitle">Tareas y seguimientos</h1>
+  <p class="sectiondesc">Organiza lo que debes hacer, lo que estás esperando y lo que ya completaste.</p>
+  <div class="widepanel">
+    <div class="panelhead"><h2>Seguimientos registrados</h2></div>
+    <div id="followupBoard">
+      <p class="sub">Estos seguimientos se muestran desde las condiciones registradas en Airtable. Todavía no existe una tabla independiente de tareas.</p>
+      <div id="followupItems"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="conditions">
+  <div class="eyebrow">Workspace / underwriting</div>
+  <h1 class="sectiontitle">Condiciones</h1>
+  <p class="sectiondesc">Seguimiento interno de requisitos. La condición original del lender debe conservarse.</p>
+  <div class="widepanel">
+    <div class="filterrow">
+      <input id="conditionSearch" oninput="filterConditions()" placeholder="Buscar condición o borrower..."/>
+      <select id="conditionOwner" onchange="filterConditions()">
+        <option value="">Todos los responsables</option>
+        <option>Mariana</option><option>Briniely</option><option>Borrower</option><option>Processor</option>
+      </select>
+      <select id="conditionStatus" onchange="filterConditions()">
+        <option value="">Todos los estados</option>
+        <option>Pendiente</option><option>Esperando</option><option>Solicitadas</option><option>Recibida para revisar</option><option>Completada internamente</option>
+      </select>
+    </div>
+    <div class="notice">Vista de solo lectura. El texto y los estados se cargan desde Airtable; esta página no modifica condiciones ni registros.</div>
+    <table class="loans" style="margin-top:12px">
+      <thead><tr><th>PRÉSTAMO</th><th>CONDICIÓN / DOCUMENTO</th><th>RESPONSABLE</th><th>SEGUIMIENTO</th></tr></thead>
+      <tbody id="conditionsBody"><tr><td colspan="4">Cargando condiciones…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="view" id="bot">
+  <div class="eyebrow">Comunicación / Briniely</div>
+  <h1 class="sectiontitle">Bot de Briniely</h1>
+  <p class="sectiondesc">Asistente privado de Briniely. Desde este panel puedes probar preguntas; el envío y recepción por WhatsApp se activarán al conectar la cuenta autorizada.</p>
+
+  <div class="chatlayout">
+    <div class="widepanel">
+      <div class="panelhead">
+        <div><h2>Vista previa de WhatsApp</h2><div class="sub">Conversación de prueba</div></div>
+        <span class="pill gray">Chat de prueba</span>
+      </div>
+      <div class="phone">
+        <div class="phonehead">
+          <div class="avatar" style="background:#d8eee8">Q</div>
+          <div><b>Bot de Briniely</b><div style="font-size:9px;opacity:.8">asistente de Briniely</div></div>
+        </div>
+        <div class="phonebody" id="chatbody">
+          <div class="bubble bot">¡Hola! Soy tu Mortgage Assistant. Puedes preguntarme por el funcionamiento del panel y consultas generales de hipotecas.</div>
+        </div>
+        <div class="chatinput">
+          <input id="chatmsg" onkeydown="if(event.key==='Enter')sendChat()" placeholder="Escribe una pregunta..."/>
+          <button id="chatSendButton" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="widepanel">
+      <div class="panelhead"><h2>Qué podrá hacer el bot</h2></div>
+      <div class="featurelist">
+        <div class="feature"><div class="featureicon">⌕</div><div><strong>Responder preguntas libres</strong><p>Consultar información administrativa cuando la conexión segura esté habilitada.</p></div></div>
+        <div class="feature"><div class="featureicon">↗</div><div><strong>Enviar alertas automáticas</strong><p>Notificar cuando se registre un cambio importante o llegue un documento.</p></div></div>
+        <div class="feature"><div class="featureicon">▤</div><div><strong>Resumen diario</strong><p>Enviar a Briniely las tareas completadas, pendientes y asuntos que requieren decisión.</p></div></div>
+        <div class="feature"><div class="featureicon">🔒</div><div><strong>Acceso protegido</strong><p>Verificar quién escribe y limitar los datos sensibles que se pueden compartir por mensaje.</p></div></div>
+      </div>
+      <div class="notice"><b>Importante:</b> el chat de prueba consulta la función mortgage-chat. Todavía no envía mensajes reales por WhatsApp. No escribas nombres de clientes, datos financieros ni información privada en el chat de prueba.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="reports">
+  <div class="eyebrow">Control / productividad</div>
+  <h1 class="sectiontitle">Reportes</h1>
+  <p class="sectiondesc">Resúmenes para que Briniely reciba la información sin entrar al panel.</p>
+  <div class="reportcards">
+    <div class="reportcard"><strong>Resumen diario</strong><p>Qué se completó, qué sigue pendiente y qué está esperando respuesta.</p><button class="btn" onclick="showDailySummary()">Ver resumen</button></div>
+    <div class="reportcard"><strong>Alertas importantes</strong><p>Appraisal, documentos críticos, fechas límite y cambios de estado.</p><button class="btn" onclick="showAlertSettings()">Configurar después</button></div>
+    <div class="reportcard"><strong>Actividad por préstamo</strong><p>Historial de actualizaciones con fecha, responsable y detalle.</p><button class="btn" onclick="openView('activity')">Ver historial</button></div>
+  </div>
+  <div class="notice">Los datos de préstamos, condiciones e historial se leen desde Airtable. El envío automático a Briniely todavía no está conectado.</div>
+</section>
+
+<section class="view" id="activity">
+  <div class="eyebrow">Control / auditoría</div>
+  <h1 class="sectiontitle">Historial de actividad</h1>
+  <p class="sectiondesc">Registro cronológico de los cambios y acciones del equipo.</p>
+  <div class="widepanel" id="activityList"><p class="sub">Cargando historial…</p></div>
+</section>
+
+<section class="view" id="settings">
+  <div class="eyebrow">Workspace / preferencias</div>
+  <h1 class="sectiontitle">Configuración</h1>
+  <p class="sectiondesc">Preferencias previstas para el espacio de trabajo.</p>
+  <div class="widepanel">
+    <div class="featurelist">
+      <div class="feature"><div class="featureicon">👤</div><div><strong>Usuarios y permisos</strong><p>Mariana administra el panel; Briniely consulta su información mediante su bot privado de WhatsApp.</p></div></div>
+      <div class="feature"><div class="featureicon">🔔</div><div><strong>Notificaciones</strong><p>Alertas individuales y resumen diario, con horarios configurables.</p></div></div>
+      <div class="feature"><div class="featureicon">🔐</div><div><strong>Privacidad y seguridad</strong><p>Acceso por roles, registro de actividad, protección de credenciales y datos sensibles.</p></div></div>
+    </div>
+    <div class="feature" style="margin-top:14px">
+      <div class="featureicon">💾</div>
+      <div style="flex:1">
+        <strong>Datos de esta computadora</strong>
+        <p>Las tareas y cambios de este prototipo se guardan en este navegador.</p>
+        <button class="btn" onclick="backupData()" style="margin-top:8px">Descargar copia de seguridad</button>
+        <button class="btn" onclick="restoreDemo()" style="margin-top:8px">Restablecer datos de ejemplo</button>
+      </div>
+    </div>
+    <div class="notice">Los préstamos, condiciones e historial se consultan en modo de solo lectura desde Airtable. No se muestran documentos ni datos financieros sensibles.</div>
+  </div>
+</section>
+
 </div>
 </main>
 </div>
 </div>
-<div class="modalback" id="leadModal" onclick="if(event.target===this)closeLeadForm()"><div class="modalbox"><div class="modalhead"><h3>Registrar nuevo lead</h3><button class="iconbtn" onclick="closeLeadForm()">✕</button></div><div class="modalcontent"><form id="newLeadForm"><div class="leadformgrid"><div><label>Nombre completo *</label><input id="newLeadName" required=""/></div><div><label>Teléfono</label><input id="newLeadPhone" type="tel"/></div><div><label>Correo electrónico</label><input id="newLeadEmail" type="email"/></div><div><label>Estado</label><input id="newLeadState" placeholder="Florida"/></div><div><label>Objetivo</label><select id="newLeadGoal"><option>Comprar vivienda</option><option>Refinanciar</option><option>Obtener información</option><option>Otro</option></select></div><div><label>Plazo</label><select id="newLeadTimeline"><option value="">Seleccionar</option><option>Inmediatamente</option><option>30-90 días</option><option>3-6 meses</option><option>Más adelante</option></select></div></div><p class="notice" id="newLeadMessage"></p><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="closeLeadForm()" type="button">Cancelar</button><button class="btn primary" type="submit">Guardar lead</button></div></form></div></div></div>
-<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">Detalles</h3><button class="iconbtn" onclick="closeModal()">✕</button></div><div class="modalcontent" id="modalContent"></div><div class="modalfoot"><button class="btn" onclick="closeModal()">Cerrar</button></div></div></div>
+
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()">
+  <div class="modalbox">
+    <div class="modalhead"><h3 id="modalTitle">Detalles</h3><button class="iconbtn" onclick="closeModal()">✕</button></div>
+    <div class="modalcontent" id="modalContent"></div>
+    <div class="modalfoot"><button class="btn" onclick="closeModal()">Cerrar</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+
 <script>
-const labels={dashboard:'Dashboard',loans:'Préstamos',contacts:'',tasks:'Tareas y seguimientos',conditions:'Condiciones',bot:'Bot de Briniely',reports:'Reportes',activity:'Historial de actividad',settings:'Configuración'};
-function openView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('crumb').textContent=labels[id]||id;document.getElementById('sidebar').classList.remove('open');window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',2800)}
-function searchLoans(q){q=(q||'').toLowerCase();['loanTable','loanTable2'].forEach(id=>{let t=document.getElementById(id);if(!t)return;t.querySelectorAll('tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')})}
-function applyLoanFilters(){const q=(document.getElementById('loanSearch')?.value||'').toLowerCase();const status=document.getElementById('loanStatus')?.value||'';const table=document.getElementById('loanTable2');if(!table)return;table.querySelectorAll('tbody tr').forEach(r=>{const txt=r.innerText.toLowerCase();r.style.display=(!q||txt.includes(q))&&(!status||txt.includes(status.toLowerCase()))?'':'none'});toast('Filtros aplicados')}
-function filterConditions(){const q=(document.getElementById('conditionSearch')?.value||'').toLowerCase();const owner=document.getElementById('conditionOwner')?.value||'';const status=document.getElementById('conditionStatus')?.value||'';const table=document.querySelector('#conditions table');if(!table)return;table.querySelectorAll('tbody tr').forEach(r=>{const txt=r.innerText.toLowerCase();r.style.display=(!q||txt.includes(q))&&(!owner||txt.includes(owner.toLowerCase()))&&(!status||txt.includes(status.toLowerCase()))?'':'none'})}
-function toggleTaskCheck(el){el.classList.toggle('done');el.textContent=el.classList.contains('done')?'✓':'';const title=el.parentElement.querySelector('.tasktitle')?.textContent||'Tarea';toast(el.classList.contains('done')?`Marcada como completada: ${title}`:`Tarea reabierta: ${title}`)}
-function addTask(){const title=prompt('¿Qué tarea quieres agregar?');if(!title||!title.trim())return;const owner=prompt('¿A qué préstamo o persona corresponde? (opcional)')||'Sin asignar';const col=document.querySelector('.kanban .kancol');const card=document.createElement('div');card.className='kanitem';const strong=document.createElement('strong');strong.textContent=title.trim();const small=document.createElement('small');small.textContent=owner;card.append(strong,small);col.appendChild(card);wireKanbanCard(card);updateKanbanCounts();toast('Tarea agregada al tablero')}
-function wireKanbanCard(card){card.draggable=true;card.addEventListener('dragstart',e=>{card.classList.add('dragging');e.dataTransfer.setData('text/plain','task');e.dataTransfer.effectAllowed='move'});card.addEventListener('dragend',()=>{card.classList.remove('dragging');document.querySelectorAll('.kancol').forEach(c=>c.classList.remove('dragover'));updateKanbanCounts()});card.addEventListener('click',()=>{const name=card.querySelector('strong')?.textContent||'Tarea';toast(`Tarea: ${name}. Arrástrala para cambiar su estado.`)})}
-function setupKanban(){document.querySelectorAll('.kancol').forEach(col=>{col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('dragover');const dragging=document.querySelector('.kanitem.dragging');if(!dragging)return;const after=getDragAfterElement(col,e.clientY);if(after)col.insertBefore(dragging,after);else col.appendChild(dragging)});col.addEventListener('dragleave',e=>{if(!col.contains(e.relatedTarget))col.classList.remove('dragover')});col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('dragover');const dragging=document.querySelector('.kanitem.dragging');if(dragging){col.appendChild(dragging);updateKanbanCounts();toast('Tarea movida correctamente')}});col.querySelectorAll('.kanitem').forEach(wireKanbanCard)})}
-function getDragAfterElement(container,y){const els=[...container.querySelectorAll('.kanitem:not(.dragging)')];return els.reduce((closest,child)=>{const box=child.getBoundingClientRect();const offset=y-box.top-box.height/2;if(offset<0&&offset>closest.offset)return{offset,element:child};return closest},{offset:Number.NEGATIVE_INFINITY}).element}
-function updateKanbanCounts(){document.querySelectorAll('.kancol').forEach(col=>{const span=col.querySelector('.kanhead span');if(span)span.textContent=String(col.querySelectorAll('.kanitem').length).padStart(2,'0')})}
-function exportReport(){const rows=[...document.querySelectorAll('#loanTable2 tbody tr')].filter(r=>r.style.display!=='none').map(r=>r.innerText.replace(/\n/g,' | '));const blob=new Blob(['MORTGAGE ASSISTANT — REPORTE DE DEMOSTRACIÓN\n\n'+rows.join('\n')],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reporte-mortgage-assistant.txt';a.click();URL.revokeObjectURL(a.href);toast('Reporte descargado')}
-async function sendChat(){const input=document.getElementById('chatmsg'),message=input.value.trim();if(!message)return;const body=document.getElementById('chatbody');const user=document.createElement('div');user.className='bubble user';user.textContent=message;body.appendChild(user);input.value='';const reply=document.createElement('div');reply.className='bubble bot';reply.textContent='Consultando al asistente...';body.appendChild(reply);body.scrollTop=body.scrollHeight;try{const {data:sd,error:se}=await supabaseClient.auth.getSession();if(se||!sd.session)throw new Error('Inicia sesión nuevamente.');const {data,error}=await supabaseClient.functions.invoke('mortgage-chat',{body:{message,history:[]}});if(error)throw error;if(!data||data.success!==true||!data.reply)throw new Error(data?.error||'Respuesta no válida.');reply.textContent=data.reply}catch(err){reply.textContent='No se pudo consultar al asistente: '+(err.message||'Error de conexión. Verifica la Edge Function mortgage-chat.')}body.scrollTop=body.scrollHeight}
-document.querySelectorAll('.taskcheck').forEach(el=>{el.setAttribute('role','button');el.setAttribute('tabindex','0');el.addEventListener('click',()=>toggleTaskCheck(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTaskCheck(el)}})});
-setupKanban();
-</script>
-<script>
-/* Mortgage Assistant v3: local interactive prototype.
-   Persistence is limited to this browser. No live lender/client integrations. */
-const MA_KEY='mortgage_assistant_v3_demo';
-function maRead(){try{return JSON.parse(localStorage.getItem(MA_KEY)||'{}')}catch(e){return {}}}
-function maWrite(data){localStorage.setItem(MA_KEY,JSON.stringify(data))}
-function modal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').innerHTML=html;document.getElementById('modalback').classList.add('show')}
-function closeModal(){document.getElementById('modalback').classList.remove('show')}
-function showNotifications(){
- const pending=(airtableData.condiciones||[]).map(flds).filter(o=>!/complet|cleared|waived/i.test(val(o['Estado'])));
- modal('Centro de notificaciones',pending.map(o=>`<div class="activity"><div class="activityicon">⌛</div><div><strong>${td(o['Condición / título'])} · ${td(o['Borrower / ID interno'])}</strong><p>${td(o['Estado'])} · Responsable: ${td(o['Responsable'])}</p></div><time>${esc(dateFmt(o['Próximo seguimiento']))}</time></div>`).join('')||'<p class="sub">No hay seguimientos pendientes registrados.</p><p class="notice">Información consultada desde Airtable. Las notificaciones no se envían automáticamente.</p>');
+/* =========================================================
+   CONFIGURACIÓN SUPABASE
+   La clave publishable es pública. No colocar aquí secretos.
+========================================================= */
+
+const SUPABASE_URL = 'https://emaoyzlbhljdrsjydwru.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_iRob65WKqkOuG65onepFbw_jNjbu1Cz';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+/* =========================================================
+   FUNCIONES GENERALES DEL PANEL
+========================================================= */
+
+const labels = {
+  dashboard:'Dashboard',
+  loans:'Préstamos',
+  tasks:'Tareas y seguimientos',
+  conditions:'Condiciones',
+  bot:'Bot de Briniely',
+  reports:'Reportes',
+  activity:'Historial de actividad',
+  settings:'Configuración'
+};
+
+function openView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+
+  const selected = document.getElementById(id);
+  if (!selected) return;
+
+  selected.classList.add('active');
+
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === id);
+  });
+
+  document.getElementById('crumb').textContent = labels[id] || id;
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo(0, 0);
 }
-function showDailySummary(){modal('Vista previa del resumen diario',`<p><b>Mortgage Assistant · Resumen de Mariana</b></p><p><b>Completado:</b> Motivation Letter y attachments de Galvis; contrato de Alene; DL de la esposa de Molina; nueva solicitud de 1099.</p><p><b>En espera:</b> HomeTap de Galvis, bank statement de Maria Fernanda, 1099 de Molina y aplicación de Mayra.</p><p><b>Seguimiento:</b> appraisal de Luis.</p><p class="notice">En la versión conectada, este resumen podrá enviarse automáticamente a Briniely por WhatsApp o SMS.</p><button class="btn primary" onclick="downloadSummary()">Descargar resumen</button>`)}
-function downloadSummary(){const text='RESUMEN DIARIO — MORTGAGE ASSISTANT\\n\\nCompletado: Motivation Letter y attachments de Galvis; contrato de Alene; DL de la esposa de Molina; nueva solicitud de 1099.\\n\\nEn espera: HomeTap de Galvis; bank statement de Maria Fernanda; 1099 de Molina; aplicación de Mayra.\\n\\nSeguimiento: appraisal de Luis.';downloadText('resumen-diario-demo.txt',text);toast('Resumen descargado')}
-function showAlertSettings(){modal('Preferencias de alertas',`<p>Configura cómo te gustaría recibir avisos cuando conectemos los servicios.</p><label><input type="checkbox" checked disabled> Alertas por cambios importantes</label><br><label><input type="checkbox" checked disabled> Resumen diario</label><br><label><input type="checkbox" disabled> SMS como canal alternativo</label><p class="notice">Las opciones se muestran como ejemplo. La conexión y autorización de WhatsApp/SMS se configurarán en una fase posterior.</p>`)}
-function openLoanDetail(btn){const row=btn.closest('tr');if(!row)return;const cells=[...row.cells].map(c=>c.innerText.trim());modal('Detalle del préstamo',`<div class="detailgrid"><div class="detailitem"><small>Borrower</small><b>${esc(cells[0].split('\n')[0])}</b></div><div class="detailitem"><small>Loan ID</small><b>${esc((cells[0].split('\n')[1]||'No registrado'))}</b></div><div class="detailitem"><small>Estado</small><b>${esc(cells[1]||'No indicado')}</b></div><div class="detailitem"><small>Próximo seguimiento</small><b>${esc(cells[2]||'No indicado')}</b></div><div class="detailitem"><small>Responsable</small><b>${esc(cells[3]||'No indicado')}</b></div></div><p class="notice">Detalle demostrativo. En la versión conectada, aquí aparecerán las condiciones, documentos, historial y notas autorizadas del expediente.</p>`)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function downloadText(name,text){const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function backupData(){const data=maRead();data.kanban=readKanban();const payload={app:'Mortgage Assistant Demo',created_at:new Date().toISOString(),data};downloadText('mortgage-assistant-backup.json',JSON.stringify(payload,null,2));toast('Copia de seguridad descargada')}
-function readKanban(){return [...document.querySelectorAll('.kancol')].map(col=>[...col.querySelectorAll('.kanitem')].map(card=>({title:card.querySelector('strong')?.textContent||'',meta:card.querySelector('small')?.textContent||''})))}
-function saveKanban(){const d=maRead();d.kanban=readKanban();maWrite(d)}
-function restoreKanban(){const d=maRead();if(!Array.isArray(d.kanban))return;const cols=[...document.querySelectorAll('.kancol')];d.kanban.forEach((items,i)=>{if(!cols[i])return;cols[i].querySelectorAll('.kanitem').forEach(el=>el.remove());items.forEach(item=>{const card=document.createElement('div');card.className='kanitem';const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.meta;card.append(strong,small);cols[i].appendChild(card);wireKanbanCard(card)})});updateKanbanCounts()}
-function restoreDemo(){if(!confirm('¿Restablecer el tablero a los datos de ejemplo? Se perderán los cambios locales del tablero.'))return;localStorage.removeItem(MA_KEY);location.reload()}
-const oldAddTask=addTask;
-addTask=function(){const title=prompt('Nombre de la tarea:');if(!title||!title.trim())return;const meta=prompt('Préstamo / responsable / nota breve:')||'Sin asignar';const col=document.querySelector('.kanban .kancol');const card=document.createElement('div');card.className='kanitem';const strong=document.createElement('strong');strong.textContent=title.trim();const small=document.createElement('small');small.textContent=meta;card.append(strong,small);col.appendChild(card);wireKanbanCard(card);updateKanbanCounts();saveKanban();toast('Tarea creada y guardada en este navegador')}
-const oldWireKanbanCard=wireKanbanCard;
-wireKanbanCard=function(card){oldWireKanbanCard(card);card.addEventListener('dragend',saveKanban);card.addEventListener('drop',saveKanban)}
-const oldSetupKanban=setupKanban;
-document.querySelectorAll('.kanban .kanitem').forEach(card=>wireKanbanCard(card));
-document.querySelectorAll('.kancol').forEach(col=>{col.addEventListener('drop',()=>setTimeout(saveKanban,30))});
-restoreKanban();
-const oldToggleTaskCheck=toggleTaskCheck;
-toggleTaskCheck=function(el){oldToggleTaskCheck(el);const title=el.parentElement.querySelector('.tasktitle')?.textContent||'Tarea';const d=maRead();d.checked=d.checked||{};d.checked[title]=el.classList.contains('done');maWrite(d)}
-function restoreChecks(){const d=maRead();document.querySelectorAll('.taskcheck').forEach(el=>{const title=el.parentElement.querySelector('.tasktitle')?.textContent||'';if(d.checked&&d.checked[title]){el.classList.add('done');el.textContent='✓'}})}
-restoreChecks();
 
-// Supabase se usa únicamente para el acceso seguro al panel y para consultar el bot.
-const SUPABASE_URL='https://emaoyzlbhljdrsjydwru.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_iRob65WKqkOuG65onepFbw_jNjbu1Cz';
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+document.querySelectorAll('.nav button').forEach(button => {
+  button.addEventListener('click', () => openView(button.dataset.view));
+});
 
+function toast(msg) {
+  const element = document.getElementById('toast');
+  element.textContent = msg;
+  element.style.display = 'block';
 
-async function getFunctionHeaders(){
-  const {data,error}=await supabaseClient.auth.getSession();
+  clearTimeout(window._toast);
+  window._toast = setTimeout(() => {
+    element.style.display = 'none';
+  }, 3000);
+}
 
-  if(error||!data.session?.access_token){
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function downloadText(name, text) {
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+
+  a.href = url;
+  a.download = name;
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* =========================================================
+   SESIÓN Y AUTENTICACIÓN
+========================================================= */
+
+async function getFunctionHeaders() {
+  const {data, error} = await supabaseClient.auth.getSession();
+
+  if (error) {
+    throw new Error('No se pudo verificar tu sesión: ' + error.message);
+  }
+
+  const accessToken = data?.session?.access_token;
+
+  if (!accessToken) {
     throw new Error('Tu sesión expiró. Inicia sesión nuevamente.');
   }
 
   return {
     'Content-Type':'application/json',
     'apikey':SUPABASE_ANON_KEY,
-    'Authorization':`Bearer ${data.session.access_token}`
+    'Authorization':`Bearer ${accessToken}`
   };
 }
 
-async function logoutUser(){
-  await supabaseClient.auth.signOut();
-  document.getElementById('mainWorkspace').hidden=true;
-  document.getElementById('authGate').style.display='flex';
+async function logoutUser() {
+  const {error} = await supabaseClient.auth.signOut();
+
+  if (error) console.error('Error al cerrar sesión:', error);
+
+  document.getElementById('mainWorkspace').hidden = true;
+  document.getElementById('authGate').style.display = 'flex';
 }
-document.getElementById('authForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const btn=e.submitter;
-  btn.disabled=true;
-  const msg=document.getElementById('authMessage');
-  msg.textContent='Verificando acceso...';
-  try{
-    const {data,error}=await supabaseClient.auth.signInWithPassword({
+
+document.getElementById('authForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const button = event.submitter;
+  const message = document.getElementById('authMessage');
+
+  button.disabled = true;
+  message.textContent = 'Verificando acceso...';
+
+  try {
+    const {data, error} = await supabaseClient.auth.signInWithPassword({
       email:document.getElementById('authEmail').value.trim(),
       password:document.getElementById('authPassword').value
     });
-    if(error) throw error;
+
+    if (error) throw error;
+
+    message.textContent = '';
     await showWorkspace(data.session);
-  }catch(err){
-    msg.textContent='No se pudo iniciar sesión. Verifica tus credenciales y que el usuario esté autorizado.';
-    console.error(err);
-  }finally{btn.disabled=false;}
+
+  } catch (error) {
+    console.error('Error de inicio de sesión:', error);
+    message.textContent =
+      'No se pudo iniciar sesión. Verifica tus credenciales y que el usuario esté autorizado.';
+  } finally {
+    button.disabled = false;
+  }
 });
-async function showWorkspace(session){
-  if(!session){
-    document.getElementById('authGate').style.display='flex';
-    document.getElementById('mainWorkspace').hidden=true;
+
+async function showWorkspace(session) {
+  if (!session) {
+    document.getElementById('authGate').style.display = 'flex';
+    document.getElementById('mainWorkspace').hidden = true;
     return;
   }
-  document.getElementById('authGate').style.display='none';
-  document.getElementById('mainWorkspace').hidden=false;
-  syncAirtable(false);
+
+  document.getElementById('authGate').style.display = 'none';
+  document.getElementById('mainWorkspace').hidden = false;
+
+  await syncAirtable(false);
 }
-supabaseClient.auth.getSession().then(({data,error})=>{
-  if(!error && data.session) showWorkspace(data.session);
+
+supabaseClient.auth.getSession().then(({data, error}) => {
+  if (!error && data.session) {
+    showWorkspace(data.session);
+  }
 });
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_OUT') showWorkspace(null);
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') {
+    showWorkspace(null);
+  }
 });
-</script>
 
-<script>
-/* Lectura segura: Airtable -> Edge Function protegida de Supabase -> panel */
-let airtableData={prestamos:[],condiciones:[],historial:[]};
-function flds(r){return r?.fields||{}}
-function val(v){if(Array.isArray(v))return v.map(val).filter(Boolean).join(', ');if(v&&typeof v==='object')return v.name||v.value||JSON.stringify(v);return String(v??'').trim()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function pick(o,k){for(const x of k){if(o?.[x]!==undefined&&o[x]!==null&&o[x]!=='')return o[x]}return ''}
-function borrower(o){return val(pick(o,['Borrower / ID interno','Borrower','Cliente']))}
-function loanName(o){return borrower(o).replace(/\s*[|·-]\s*(?:ARIVE\s*)?\d{7,}.*$/i,'').trim()||borrower(o)||'Préstamo sin nombre'}
-function loanId(o){return (borrower(o).match(/\d{7,}/)||[])[0]||''}
-function dateFmt(v){if(!v)return '—';let d=new Date(String(v).slice(0,10)+'T00:00:00');return isNaN(d)?val(v):d.toLocaleDateString('es-US',{month:'short',day:'numeric',year:'numeric'})}
-function pillClass(v){let s=val(v).toLowerCase();if(/complet|cleared|funded|cerrad|finaliz/.test(s))return'green';if(/esper|pend|condicion|solicit|review|revis/.test(s))return'amber';if(/proceso|active|submitted|underwriting/.test(s))return'blue';return'gray'}
-function td(v){return esc(val(v)||'—')}
-function renderLoans(){
- const loans=airtableData.prestamos.map(flds);
- document.getElementById('statLoans').textContent=loans.length;
- document.getElementById('loansBody').innerHTML=loans.map(o=>{let n=loanName(o),id=loanId(o),st=val(pick(o,['Estado general','Etapa ARIVE']))||'Sin estado';return `<tr><td><span class="borrower">${esc(n)}</span><span class="loanid">${esc(id||'ID no indicado')}</span></td><td><span class="pill ${pillClass(st)}">${esc(st)}</span></td><td>${td(pick(o,['Pendiente principal','Próximo seguimiento']))}</td><td>${td(o['Responsable seguimiento'])}</td><td><button class="linkbtn" onclick="showLiveLoanByIndex(${loans.indexOf(o)})">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="5">No hay préstamos registrados.</td></tr>';
- document.getElementById('dashboardLoansBody').innerHTML=loans.slice(0,6).map(o=>{let st=val(pick(o,['Estado general','Etapa ARIVE']))||'Sin estado';return `<tr><td><span class="borrower">${esc(loanName(o))}</span><span class="loanid">${esc(loanId(o)||'ID no indicado')}</span></td><td><span class="pill ${pillClass(st)}"><i class="dot"></i>${esc(st)}</span></td><td>${td(o['Pendiente principal'])}</td><td>${td(o['Responsable seguimiento'])}</td></tr>`}).join('')||'<tr><td colspan="4">No hay préstamos registrados.</td></tr>';
-}
-function renderConditions(){
- let all=airtableData.condiciones.map(flds),q=(document.getElementById('conditionSearch')?.value||'').toLowerCase(),owner=document.getElementById('conditionOwner')?.value||'',status=document.getElementById('conditionStatus')?.value||'';
- let rows=all.filter(o=>{let text=Object.values(o).map(val).join(' ').toLowerCase();return(!q||text.includes(q))&&(!owner||val(o['Responsable'])===owner)&&(!status||val(o['Estado'])===status)});
- document.getElementById('conditionsBody').innerHTML=rows.map(o=>{let st=val(o['Estado'])||'Sin estado';return `<tr><td>${td(o['Borrower / ID interno'])}</td><td><b>${td(o['Condición / título'])}</b><div class="sub">${td(o['Descripción / documento requerido'])}</div></td><td>${td(o['Responsable'])}</td><td><span class="pill ${pillClass(st)}">${esc(st)}</span><div class="sub">Próximo: ${esc(dateFmt(o['Próximo seguimiento']))}</div></td></tr>`}).join('')||'<tr><td colspan="4">No hay condiciones que coincidan con el filtro.</td></tr>';
- document.getElementById('statConditions').textContent=all.length;
- document.getElementById('statWaiting').textContent=all.filter(o=>! /complet|cleared|waived/i.test(val(o['Estado']))).length;
-}
-function renderHistory(){
- let items=airtableData.historial.map(flds).sort((a,b)=>String(b['Fecha']||'').localeCompare(String(a['Fecha']||'')));
- let item=o=>`<div class="activity"><div class="activityicon">↗</div><div><strong>${td(o['Actualización / actividad'])} · ${td(o['Borrower / ID interno'])}</strong><p>${td(o['Qué se hizo / qué cambió'])}${o['Nuevo pendiente / siguiente paso']?'<br/><b>Siguiente paso:</b> '+td(o['Nuevo pendiente / siguiente paso']):''}</p><div class="sub">${td(o['Responsable'])}</div></div><time>${esc(dateFmt(o['Fecha']))}</time></div>`;
- document.getElementById('activityList').innerHTML=items.map(item).join('')||'<p class="sub">No hay actividades registradas.</p>';
- document.getElementById('dashboardActivity').innerHTML=items.slice(0,3).map(item).join('')||'<p class="sub">Sin actividad registrada.</p>';
- document.getElementById('statActivity').textContent=items.length;
-}
-function renderFollowups(){
- let pending=airtableData.condiciones.map(flds).filter(o=>!/complet|cleared|waived/i.test(val(o['Estado'])));
- document.getElementById('openPriorityCount').textContent=pending.length+' abiertas';
- document.getElementById('dashboardPriorities').innerHTML=pending.slice(0,5).map(o=>`<div class="task"><div class="taskcheck" aria-hidden="true">•</div><div><div class="tasktitle">${td(o['Condición / título'])}</div><div class="taskmeta">${td(o['Borrower / ID interno'])} · ${td(o['Responsable'])}</div></div><span class="tag">${td(o['Estado'])}</span></div>`).join('')||'<p class="sub">No hay condiciones pendientes registradas.</p>';
- const buckets=[['Pendiente',pending.filter(o=>!/esper|borrower|tercero/i.test(val(o['Estado'])))],['En espera',pending.filter(o=>/esper|borrower|tercero/i.test(val(o['Estado'])))],['Completado',airtableData.condiciones.map(flds).filter(o=>/complet|cleared|waived/i.test(val(o['Estado'])))]];
- document.getElementById('followupItems').innerHTML=buckets.map(([name,arr])=>`<div class="panel"><b>${name} (${arr.length})</b>${arr.map(o=>`<div class="task"><div><div class="tasktitle">${td(o['Condición / título'])}</div><div class="taskmeta">${td(o['Borrower / ID interno'])} · ${td(o['Responsable'])} · Próximo: ${esc(dateFmt(o['Próximo seguimiento']))}</div></div></div>`).join('')||'<p class="sub">Sin registros.</p>'}</div>`).join('');
-}
-function showLiveLoanByIndex(index){
- let o=airtableData.prestamos[index] ? flds(airtableData.prestamos[index]) : null;if(!o)return;
- let key=borrower(o),cs=airtableData.condiciones.map(flds).filter(x=>borrower(x)===key),hs=airtableData.historial.map(flds).filter(x=>borrower(x)===key);
- let fields=[['Borrower / ID interno',key],['Etapa ARIVE',o['Etapa ARIVE']],['Estado general',o['Estado general']],['Pendiente principal',o['Pendiente principal']],['Responsable',o['Responsable seguimiento']],['Próximo seguimiento',dateFmt(o['Próximo seguimiento'])],['Última actualización',dateFmt(o['Última actualización'])],['Notas administrativas',o['Notas administrativas (sin datos sensibles)']]];
- modal('Detalle del préstamo',`<div class="detailgrid">${fields.map(([k,v])=>`<div class="detailitem"><small>${esc(k)}</small><b>${td(v)}</b></div>`).join('')}</div><h3>Condiciones (${cs.length})</h3>${cs.map(c=>`<p><b>${td(c['Condición / título'])}</b><br/>${td(c['Estado'])} · ${td(c['Responsable'])}<br/>${td(c['Descripción / documento requerido'])}</p>`).join('')}<h3>Historial (${hs.length})</h3>${hs.map(h=>`<p><b>${td(h['Actualización / actividad'])}</b><br/>${td(h['Fecha'])} · ${td(h['Qué se hizo / qué cambió'])}</p>`).join('')}<p class="notice">Información consultada en Airtable. Esta pantalla es de solo lectura.</p>`);
-}
+/* =========================================================
+   CHAT CON GEMINI A TRAVÉS DE LA EDGE FUNCTION
+   No se envían registros de Airtable al modelo.
+========================================================= */
 
-async function syncAirtable(manual=false){
- const status=document.getElementById('syncStatus');
- if(status)status.textContent='Actualizando desde Airtable…';
+async function sendChat() {
+  const input = document.getElementById('chatmsg');
+  const sendButton = document.getElementById('chatSendButton');
+  const message = input.value.trim();
 
- try{
-  const {data:sd,error:se}=await supabaseClient.auth.getSession();
+  if (!message || input.disabled) return;
 
-  if(se||!sd.session?.access_token){
-   throw new Error('La sesión expiró. Inicia sesión nuevamente.');
+  const chatBody = document.getElementById('chatbody');
+
+  const userBubble = document.createElement('div');
+  userBubble.className = 'bubble user';
+  userBubble.textContent = message;
+  chatBody.appendChild(userBubble);
+
+  input.value = '';
+  input.disabled = true;
+
+  if (sendButton) sendButton.disabled = true;
+
+  const replyBubble = document.createElement('div');
+  replyBubble.className = 'bubble bot';
+  replyBubble.textContent = 'Consultando al asistente...';
+  chatBody.appendChild(replyBubble);
+
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  try {
+    /* Recuperar la sesión válida del usuario */
+    const headers = await getFunctionHeaders();
+
+    /* Enviar la pregunta directamente a la Edge Function */
+    const response = await fetch(
+      `${SUPABASE_URL}/functions/v1/mortgage-chat`,
+      {
+        method:'POST',
+        headers:headers,
+        body:JSON.stringify({
+          message:message,
+          history:[]
+        })
+      }
+    );
+
+    /* Leer la respuesta como texto para manejar errores no JSON */
+    const responseText = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(responseText);
+    } catch (parseError) {
+      console.error('Respuesta no JSON de mortgage-chat:', responseText);
+      throw new Error(
+        `El servidor devolvió una respuesta no válida. Código ${response.status}.`
+      );
+    }
+
+    if (!response.ok) {
+      console.error('Error HTTP de mortgage-chat:', response.status, data);
+
+      throw new Error(
+        data?.error ||
+        data?.message ||
+        `Error del servidor: ${response.status}`
+      );
+    }
+
+    if (data?.success !== true) {
+      throw new Error(
+        data?.error ||
+        data?.message ||
+        'La función no pudo completar la consulta.'
+      );
+    }
+
+    if (!data.reply || typeof data.reply !== 'string') {
+      throw new Error('El asistente no devolvió una respuesta válida.');
+    }
+
+    replyBubble.textContent = data.reply;
+
+  } catch (error) {
+    console.error('Error al consultar mortgage-chat:', error);
+
+    replyBubble.textContent =
+      'No se pudo consultar al asistente: ' +
+      (error.message || 'Error de conexión. Inténtalo nuevamente.');
+  } finally {
+    input.disabled = false;
+
+    if (sendButton) sendButton.disabled = false;
+
+    input.focus();
+    chatBody.scrollTop = chatBody.scrollHeight;
   }
+}
 
-  const response=await fetch(`${SUPABASE_URL}/functions/v1/airtable-sync`,{
-   method:'POST',
-   headers:{
-    'Content-Type':'application/json',
-    'apikey':SUPABASE_ANON_KEY,
-    'Authorization':`Bearer ${sd.session.access_token}`
-   },
-   body:JSON.stringify({})
-  });
+/* =========================================================
+   DATOS DE AIRTABLE: PROTOTIPO LOCAL Y RESPALDOS
+========================================================= */
 
-  const data=await response.json();
+const MA_KEY = 'mortgage_assistant_v3_demo';
 
-  if(!response.ok){
-   throw new Error(data?.error||data?.message||`Error de Supabase: ${response.status}`);
+function maRead() {
+  try {
+    return JSON.parse(localStorage.getItem(MA_KEY) || '{}');
+  } catch (error) {
+    return {};
   }
+}
 
-  if(!data||data.success!==true||!data.data){
-   throw new Error(data?.error||'Respuesta no válida de Airtable.');
-  }
+function maWrite(data) {
+  localStorage.setItem(MA_KEY, JSON.stringify(data));
+}
 
-  airtableData={
-   prestamos:Array.isArray(data.data.prestamos)?data.data.prestamos:[],
-   condiciones:Array.isArray(data.data.condiciones)?data.data.condiciones:[],
-   historial:Array.isArray(data.data.historial)?data.data.historial:[]
+function modal(title, html) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalback').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalback').classList.remove('show');
+}
+
+function showNotifications() {
+  const pending = (airtableData.condiciones || [])
+    .map(flds)
+    .filter(o => !/complet|cleared|waived/i.test(val(o['Estado'])));
+
+  modal(
+    'Centro de notificaciones',
+    pending.map(o => `
+      <div class="activity">
+        <div class="activityicon">⌛</div>
+        <div>
+          <strong>${td(o['Condición / título'])} · ${td(o['Borrower / ID interno'])}</strong>
+          <p>${td(o['Estado'])} · Responsable: ${td(o['Responsable'])}</p>
+        </div>
+        <time>${esc(dateFmt(o['Próximo seguimiento']))}</time>
+      </div>
+    `).join('') ||
+    '<p class="sub">No hay seguimientos pendientes registrados.</p>' +
+    '<p class="notice">Información consultada desde Airtable. Las notificaciones no se envían automáticamente.</p>'
+  );
+}
+
+function showDailySummary() {
+  modal(
+    'Resumen actual',
+    `<p><b>Datos consultados en Airtable</b></p>
+     <p>Préstamos: ${airtableData.prestamos.length}</p>
+     <p>Condiciones: ${airtableData.condiciones.length}</p>
+     <p>Actualizaciones: ${airtableData.historial.length}</p>
+     <p class="notice">Este resumen no determina aprobación ni sustituye la revisión de Briniely.</p>`
+  );
+}
+
+function showAlertSettings() {
+  modal(
+    'Preferencias de alertas',
+    `<p>Configura cómo te gustaría recibir avisos cuando conectemos los servicios.</p>
+     <label><input type="checkbox" checked disabled> Alertas por cambios importantes</label><br>
+     <label><input type="checkbox" checked disabled> Resumen diario</label><br>
+     <label><input type="checkbox" disabled> SMS como canal alternativo</label>
+     <p class="notice">Estas opciones son ilustrativas. La conexión y autorización de WhatsApp/SMS se configurarán posteriormente.</p>`
+  );
+}
+
+function backupData() {
+  const data = maRead();
+
+  const payload = {
+    app:'Mortgage Assistant',
+    created_at:new Date().toISOString(),
+    data:data
   };
 
-  renderLoans();
-  renderConditions();
-  renderHistory();
-  renderFollowups();
+  downloadText(
+    'mortgage-assistant-backup.json',
+    JSON.stringify(payload, null, 2)
+  );
 
-  if(status)status.textContent='Datos actualizados desde Airtable · '+new Date(data.synchronized_at||Date.now()).toLocaleString('es-US');
-
-  if(manual)toast('Información actualizada desde Airtable');
-
- }catch(e){
-  console.error('Airtable sync:',e);
-  if(status)status.textContent='No se pudo actualizar Airtable. '+(e.message||'Verifica tu sesión y airtable-sync.');
-  if(manual)toast('No se pudo actualizar. Revisa el mensaje del panel.');
- }
+  toast('Copia de seguridad descargada');
 }
 
-filterConditions=function(){renderConditions()};
-applyLoanFilters=function(){
- let q=(document.getElementById('loanSearch')?.value||'').toLowerCase(),st=document.getElementById('loanStatus')?.value||'';
- document.querySelectorAll('#loansBody tr').forEach(r=>{let t=r.innerText.toLowerCase();r.style.display=(!q||t.includes(q))&&(!st||t.includes(st.toLowerCase()))?'':'none'});
+function restoreDemo() {
+  if (!confirm('¿Restablecer los datos locales de ejemplo?')) return;
+
+  localStorage.removeItem(MA_KEY);
+  location.reload();
+}
+
+/* =========================================================
+   LECTURA SEGURA DE AIRTABLE
+========================================================= */
+
+let airtableData = {
+  prestamos:[],
+  condiciones:[],
+  historial:[]
 };
-exportReport=function(){
- let lines=airtableData.prestamos.map(flds).map(o=>[borrower(o),val(o['Etapa ARIVE']),val(o['Estado general']),val(o['Pendiente principal']),val(o['Responsable seguimiento']),val(o['Próximo seguimiento'])].join(' | '));
- downloadText('mortgage-assistant-prestamos.txt','REPORTE DE PRÉSTAMOS · SOLO LECTURA\n\n'+lines.join('\n'));toast('Reporte descargado');
-};
-showDailySummary=function(){modal('Resumen actual',`<p><b>Datos consultados en Airtable</b></p><p>Préstamos: ${airtableData.prestamos.length}</p><p>Condiciones: ${airtableData.condiciones.length}</p><p>Actualizaciones: ${airtableData.historial.length}</p><p class="notice">Este resumen no determina aprobación ni sustituye la revisión de Briniely.</p>`)};
+
+function flds(record) {
+  return record?.fields || {};
+}
+
+function val(value) {
+  if (Array.isArray(value)) {
+    return value.map(val).filter(Boolean).join(', ');
+  }
+
+  if (value && typeof value === 'object') {
+    return value.name || value.value || JSON.stringify(value);
+  }
+
+  return String(value ?? '').trim();
+}
+
+function pick(object, keys) {
+  for (const key of keys) {
+    if (
+      object?.[key] !== undefined &&
+      object?.[key] !== null &&
+      object?.[key] !== ''
+    ) {
+      return object[key];
+    }
+  }
+
+  return '';
+}
+
+function borrower(object) {
+  return val(pick(object, [
+    'Borrower / ID interno',
+    'Borrower',
+    'Cliente'
+  ]));
+}
+
+function loanName(object) {
+  return borrower(object)
+    .replace(/\s*[|·-]\s*(?:ARIVE\s*)?\d{7,}.*$/i, '')
+    .trim() || borrower(object) || 'Préstamo sin nombre';
+}
+
+function loanId(object) {
+  return (borrower(object).match(/\d{7,}/) || [])[0] || '';
+}
+
+function dateFmt(value) {
+  if (!value) return '—';
+
+  const date = new Date(String(value).slice(0, 10) + 'T00:00:00');
+
+  if (isNaN(date)) return val(value);
+
+  return date.toLocaleDateString('es-US', {
+    month:'short',
+    day:'numeric',
+    year:'numeric'
+  });
+}
+
+function pillClass(value) {
+  const status = val(value).toLowerCase();
+
+  if (/complet|cleared|funded|cerrad|finaliz/.test(status)) return 'green';
+  if (/esper|pend|condicion|solicit|review|revis/.test(status)) return 'amber';
+  if (/proceso|active|submitted|underwriting/.test(status)) return 'blue';
+
+  return 'gray';
+}
+
+function td(value) {
+  return esc(val(value) || '—');
+}
+
+/* =========================================================
+   MOSTRAR PRÉSTAMOS
+========================================================= */
+
+function renderLoans() {
+  const loans = airtableData.prestamos.map(flds);
+
+  document.getElementById('statLoans').textContent = loans.length;
+
+  document.getElementById('loansBody').innerHTML =
+    loans.map((o, index) => {
+      const name = loanName(o);
+      const id = loanId(o);
+      const status = val(pick(o, ['Estado general', 'Etapa ARIVE'])) || 'Sin estado';
+
+      return `
+        <tr>
+          <td>
+            <span class="borrower">${esc(name)}</span>
+            <span class="loanid">${esc(id || 'ID no indicado')}</span>
+          </td>
+          <td><span class="pill ${pillClass(status)}">${esc(status)}</span></td>
+          <td>${td(pick(o, ['Pendiente principal', 'Próximo seguimiento']))}</td>
+          <td>${td(o['Responsable seguimiento'])}</td>
+          <td><button class="linkbtn" onclick="showLiveLoanByIndex(${index})">Abrir</button></td>
+        </tr>
+      `;
+    }).join('') ||
+    '<tr><td colspan="5">No hay préstamos registrados.</td></tr>';
+
+  document.getElementById('dashboardLoansBody').innerHTML =
+    loans.slice(0, 6).map(o => {
+      const status = val(pick(o, ['Estado general', 'Etapa ARIVE'])) || 'Sin estado';
+
+      return `
+        <tr>
+          <td>
+            <span class="borrower">${esc(loanName(o))}</span>
+            <span class="loanid">${esc(loanId(o) || 'ID no indicado')}</span>
+          </td>
+          <td><span class="pill ${pillClass(status)}"><i class="dot"></i>${esc(status)}</span></td>
+          <td>${td(o['Pendiente principal'])}</td>
+          <td>${td(o['Responsable seguimiento'])}</td>
+        </tr>
+      `;
+    }).join('') ||
+    '<tr><td colspan="4">No hay préstamos registrados.</td></tr>';
+}
+
+/* =========================================================
+   MOSTRAR CONDICIONES
+========================================================= */
+
+function renderConditions() {
+  const all = airtableData.condiciones.map(flds);
+
+  const query = (document.getElementById('conditionSearch')?.value || '').toLowerCase();
+  const owner = document.getElementById('conditionOwner')?.value || '';
+  const status = document.getElementById('conditionStatus')?.value || '';
+
+  const rows = all.filter(o => {
+    const text = Object.values(o).map(val).join(' ').toLowerCase();
+
+    return (!query || text.includes(query)) &&
+      (!owner || val(o['Responsable']) === owner) &&
+      (!status || val(o['Estado']) === status);
+  });
+
+  document.getElementById('conditionsBody').innerHTML =
+    rows.map(o => {
+      const state = val(o['Estado']) || 'Sin estado';
+
+      return `
+        <tr>
+          <td>${td(o['Borrower / ID interno'])}</td>
+          <td>
+            <b>${td(o['Condición / título'])}</b>
+            <div class="sub">${td(o['Descripción / documento requerido'])}</div>
+          </td>
+          <td>${td(o['Responsable'])}</td>
+          <td>
+            <span class="pill ${pillClass(state)}">${esc(state)}</span>
+            <div class="sub">Próximo: ${esc(dateFmt(o['Próximo seguimiento']))}</div>
+          </td>
+        </tr>
+      `;
+    }).join('') ||
+    '<tr><td colspan="4">No hay condiciones que coincidan con el filtro.</td></tr>';
+
+  document.getElementById('statConditions').textContent = all.length;
+
+  document.getElementById('statWaiting').textContent =
+    all.filter(o => !/complet|cleared|waived/i.test(val(o['Estado']))).length;
+}
+
+function filterConditions() {
+  renderConditions();
+}
+
+/* =========================================================
+   MOSTRAR HISTORIAL
+========================================================= */
+
+function renderHistory() {
+  const items = airtableData.historial
+    .map(flds)
+    .sort((a, b) => String(b['Fecha'] || '').localeCompare(String(a['Fecha'] || '')));
+
+  const renderItem = o => `
+    <div class="activity">
+      <div class="activityicon">↗</div>
+      <div>
+        <strong>${td(o['Actualización / actividad'])} · ${td(o['Borrower / ID interno'])}</strong>
+        <p>
+          ${td(o['Qué se hizo / qué cambió'])}
+          ${o['Nuevo pendiente / siguiente paso']
+            ? '<br><b>Siguiente paso:</b> ' + td(o['Nuevo pendiente / siguiente paso'])
+            : ''}
+        </p>
+        <div class="sub">${td(o['Responsable'])}</div>
+      </div>
+      <time>${esc(dateFmt(o['Fecha']))}</time>
+    </div>
+  `;
+
+  document.getElementById('activityList').innerHTML =
+    items.map(renderItem).join('') ||
+    '<p class="sub">No hay actividades registradas.</p>';
+
+  document.getElementById('dashboardActivity').innerHTML =
+    items.slice(0, 3).map(renderItem).join('') ||
+    '<p class="sub">Sin actividad registrada.</p>';
+
+  document.getElementById('statActivity').textContent = items.length;
+}
+
+/* =========================================================
+   SEGUIMIENTOS Y PRIORIDADES
+========================================================= */
+
+function renderFollowups() {
+  const all = airtableData.condiciones.map(flds);
+
+  const pending = all.filter(o =>
+    !/complet|cleared|waived/i.test(val(o['Estado']))
+  );
+
+  document.getElementById('openPriorityCount').textContent =
+    pending.length + ' abiertas';
+
+  document.getElementById('dashboardPriorities').innerHTML =
+    pending.slice(0, 5).map(o => `
+      <div class="task">
+        <div class="taskcheck" aria-hidden="true">•</div>
+        <div>
+          <div class="tasktitle">${td(o['Condición / título'])}</div>
+          <div class="taskmeta">${td(o['Borrower / ID interno'])} · ${td(o['Responsable'])}</div>
+        </div>
+        <span class="tag">${td(o['Estado'])}</span>
+      </div>
+    `).join('') ||
+    '<p class="sub">No hay condiciones pendientes registradas.</p>';
+
+  const buckets = [
+    [
+      'Pendiente',
+      pending.filter(o => !/esper|borrower|tercero/i.test(val(o['Estado'])))
+    ],
+    [
+      'En espera',
+      pending.filter(o => /esper|borrower|tercero/i.test(val(o['Estado'])))
+    ],
+    [
+      'Completado',
+      all.filter(o => /complet|cleared|waived/i.test(val(o['Estado'])))
+    ]
+  ];
+
+  document.getElementById('followupItems').innerHTML =
+    buckets.map(([name, records]) => `
+      <div class="panel">
+        <b>${name} (${records.length})</b>
+        ${records.map(o => `
+          <div class="task">
+            <div>
+              <div class="tasktitle">${td(o['Condición / título'])}</div>
+              <div class="taskmeta">
+                ${td(o['Borrower / ID interno'])} ·
+                ${td(o['Responsable'])} ·
+                Próximo: ${esc(dateFmt(o['Próximo seguimiento']))}
+              </div>
+            </div>
+          </div>
+        `).join('') || '<p class="sub">Sin registros.</p>'}
+      </div>
+    `).join('');
+}
+
+/* =========================================================
+   DETALLE DE UN PRÉSTAMO
+========================================================= */
+
+function showLiveLoanByIndex(index) {
+  const record = airtableData.prestamos[index];
+  const o = record ? flds(record) : null;
+
+  if (!o) return;
+
+  const key = borrower(o);
+
+  const conditions = airtableData.condiciones
+    .map(flds)
+    .filter(x => borrower(x) === key);
+
+  const history = airtableData.historial
+    .map(flds)
+    .filter(x => borrower(x) === key);
+
+  const fields = [
+    ['Borrower / ID interno', key],
+    ['Etapa ARIVE', o['Etapa ARIVE']],
+    ['Estado general', o['Estado general']],
+    ['Pendiente principal', o['Pendiente principal']],
+    ['Responsable', o['Responsable seguimiento']],
+    ['Próximo seguimiento', dateFmt(o['Próximo seguimiento'])],
+    ['Última actualización', dateFmt(o['Última actualización'])],
+    ['Notas administrativas', o['Notas administrativas (sin datos sensibles)']]
+  ];
+
+  modal(
+    'Detalle del préstamo',
+    `
+      <div class="detailgrid">
+        ${fields.map(([label, value]) => `
+          <div class="detailitem">
+            <small>${esc(label)}</small>
+            <b>${td(value)}</b>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3>Condiciones (${conditions.length})</h3>
+      ${conditions.map(c => `
+        <p>
+          <b>${td(c['Condición / título'])}</b><br>
+          ${td(c['Estado'])} · ${td(c['Responsable'])}<br>
+          ${td(c['Descripción / documento requerido'])}
+        </p>
+      `).join('') || '<p>No hay condiciones asociadas.</p>'}
+
+      <h3>Historial (${history.length})</h3>
+      ${history.map(h => `
+        <p>
+          <b>${td(h['Actualización / actividad'])}</b><br>
+          ${td(h['Fecha'])} · ${td(h['Qué se hizo / qué cambió'])}
+        </p>
+      `).join('') || '<p>No hay actividad asociada.</p>'}
+
+      <p class="notice">Información consultada en Airtable. Esta pantalla es de solo lectura.</p>
+    `
+  );
+}
+
+/* =========================================================
+   FILTROS Y EXPORTACIÓN
+========================================================= */
+
+function searchLoans(query) {
+  const q = (query || '').toLowerCase();
+
+  ['loanTable', 'loanTable2'].forEach(id => {
+    const table = document.getElementById(id);
+    if (!table) return;
+
+    table.querySelectorAll('tbody tr').forEach(row => {
+      row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+}
+
+function applyLoanFilters() {
+  const query = (document.getElementById('loanSearch')?.value || '').toLowerCase();
+  const status = (document.getElementById('loanStatus')?.value || '').toLowerCase();
+
+  document.querySelectorAll('#loansBody tr').forEach(row => {
+    const text = row.innerText.toLowerCase();
+
+    row.style.display =
+      (!query || text.includes(query)) &&
+      (!status || text.includes(status))
+        ? ''
+        : 'none';
+  });
+}
+
+function exportReport() {
+  const lines = airtableData.prestamos.map(flds).map(o => [
+    borrower(o),
+    val(o['Etapa ARIVE']),
+    val(o['Estado general']),
+    val(o['Pendiente principal']),
+    val(o['Responsable seguimiento']),
+    val(o['Próximo seguimiento'])
+  ].join(' | '));
+
+  downloadText(
+    'mortgage-assistant-prestamos.txt',
+    'REPORTE DE PRÉSTAMOS · SOLO LECTURA\n\n' + lines.join('\n')
+  );
+
+  toast('Reporte descargado');
+}
+
+/* =========================================================
+   CONEXIÓN AIRTABLE -> SUPABASE -> PANEL
+   Solo lectura. No modifica Airtable.
+========================================================= */
+
+async function syncAirtable(manual = false) {
+  const status = document.getElementById('syncStatus');
+
+  if (status) {
+    status.textContent = 'Actualizando desde Airtable…';
+  }
+
+  try {
+    const headers = await getFunctionHeaders();
+
+    const response = await fetch(
+      `${SUPABASE_URL}/functions/v1/airtable-sync`,
+      {
+        method:'POST',
+        headers:headers,
+        body:JSON.stringify({})
+      }
+    );
+
+    const responseText = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(responseText);
+    } catch (parseError) {
+      console.error('Respuesta no JSON de airtable-sync:', responseText);
+      throw new Error(
+        `La respuesta de Airtable no es válida. Código ${response.status}.`
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        data?.error ||
+        data?.message ||
+        `Error de Supabase: ${response.status}`
+      );
+    }
+
+    if (!data || data.success !== true || !data.data) {
+      throw new Error(data?.error || 'Respuesta no válida de Airtable.');
+    }
+
+    airtableData = {
+      prestamos:Array.isArray(data.data.prestamos) ? data.data.prestamos : [],
+      condiciones:Array.isArray(data.data.condiciones) ? data.data.condiciones : [],
+      historial:Array.isArray(data.data.historial) ? data.data.historial : []
+    };
+
+    renderLoans();
+    renderConditions();
+    renderHistory();
+    renderFollowups();
+
+    if (status) {
+      status.textContent =
+        'Datos actualizados desde Airtable · ' +
+        new Date(data.synchronized_at || Date.now()).toLocaleString('es-US');
+    }
+
+    if (manual) {
+      toast('Información actualizada desde Airtable');
+    }
+
+  } catch (error) {
+    console.error('Error de sincronización Airtable:', error);
+
+    if (status) {
+      status.textContent =
+        'No se pudo actualizar Airtable. ' +
+        (error.message || 'Verifica tu sesión y airtable-sync.');
+    }
+
+    if (manual) {
+      toast('No se pudo actualizar. Revisa el mensaje del panel.');
+    }
+  }
+}
+
+/* =========================================================
+   INICIALIZACIÓN
+========================================================= */
+
+console.log('Mortgage Assistant cargado.');
+console.log('Conexión Supabase preparada.');
 </script>
+
 </body>
 </html>
