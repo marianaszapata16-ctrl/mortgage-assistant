@@ -143,6 +143,21 @@ const SUPABASE_URL='https://emaoyzlbhljdrsjydwru.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_iRob65WKqkOuG65onepFbw_jNjbu1Cz';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
+
+async function getFunctionHeaders(){
+  const {data,error}=await supabaseClient.auth.getSession();
+
+  if(error||!data.session?.access_token){
+    throw new Error('Tu sesión expiró. Inicia sesión nuevamente.');
+  }
+
+  return {
+    'Content-Type':'application/json',
+    'apikey':SUPABASE_ANON_KEY,
+    'Authorization':`Bearer ${data.session.access_token}`
+  };
+}
+
 async function logoutUser(){
   await supabaseClient.auth.signOut();
   document.getElementById('mainWorkspace').hidden=true;
@@ -230,18 +245,60 @@ function showLiveLoanByIndex(index){
  let fields=[['Borrower / ID interno',key],['Etapa ARIVE',o['Etapa ARIVE']],['Estado general',o['Estado general']],['Pendiente principal',o['Pendiente principal']],['Responsable',o['Responsable seguimiento']],['Próximo seguimiento',dateFmt(o['Próximo seguimiento'])],['Última actualización',dateFmt(o['Última actualización'])],['Notas administrativas',o['Notas administrativas (sin datos sensibles)']]];
  modal('Detalle del préstamo',`<div class="detailgrid">${fields.map(([k,v])=>`<div class="detailitem"><small>${esc(k)}</small><b>${td(v)}</b></div>`).join('')}</div><h3>Condiciones (${cs.length})</h3>${cs.map(c=>`<p><b>${td(c['Condición / título'])}</b><br/>${td(c['Estado'])} · ${td(c['Responsable'])}<br/>${td(c['Descripción / documento requerido'])}</p>`).join('')}<h3>Historial (${hs.length})</h3>${hs.map(h=>`<p><b>${td(h['Actualización / actividad'])}</b><br/>${td(h['Fecha'])} · ${td(h['Qué se hizo / qué cambió'])}</p>`).join('')}<p class="notice">Información consultada en Airtable. Esta pantalla es de solo lectura.</p>`);
 }
+
 async function syncAirtable(manual=false){
- const status=document.getElementById('syncStatus');if(status)status.textContent='Actualizando desde Airtable…';
+ const status=document.getElementById('syncStatus');
+ if(status)status.textContent='Actualizando desde Airtable…';
+
  try{
-  const {data:sd,error:se}=await supabaseClient.auth.getSession();if(se||!sd.session)throw new Error('La sesión expiró. Inicia sesión nuevamente.');
-  const {data,error}=await supabaseClient.functions.invoke('airtable-sync',{body:{}});
-  if(error)throw error;if(!data||data.success!==true||!data.data)throw new Error(data?.error||'Respuesta no válida de Airtable.');
-  airtableData={prestamos:Array.isArray(data.data.prestamos)?data.data.prestamos:[],condiciones:Array.isArray(data.data.condiciones)?data.data.condiciones:[],historial:Array.isArray(data.data.historial)?data.data.historial:[]};
-  renderLoans();renderConditions();renderHistory();renderFollowups();
+  const {data:sd,error:se}=await supabaseClient.auth.getSession();
+
+  if(se||!sd.session?.access_token){
+   throw new Error('La sesión expiró. Inicia sesión nuevamente.');
+  }
+
+  const response=await fetch(`${SUPABASE_URL}/functions/v1/airtable-sync`,{
+   method:'POST',
+   headers:{
+    'Content-Type':'application/json',
+    'apikey':SUPABASE_ANON_KEY,
+    'Authorization':`Bearer ${sd.session.access_token}`
+   },
+   body:JSON.stringify({})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data?.error||data?.message||`Error de Supabase: ${response.status}`);
+  }
+
+  if(!data||data.success!==true||!data.data){
+   throw new Error(data?.error||'Respuesta no válida de Airtable.');
+  }
+
+  airtableData={
+   prestamos:Array.isArray(data.data.prestamos)?data.data.prestamos:[],
+   condiciones:Array.isArray(data.data.condiciones)?data.data.condiciones:[],
+   historial:Array.isArray(data.data.historial)?data.data.historial:[]
+  };
+
+  renderLoans();
+  renderConditions();
+  renderHistory();
+  renderFollowups();
+
   if(status)status.textContent='Datos actualizados desde Airtable · '+new Date(data.synchronized_at||Date.now()).toLocaleString('es-US');
+
   if(manual)toast('Información actualizada desde Airtable');
- }catch(e){console.error('Airtable sync:',e);if(status)status.textContent='No se pudo actualizar Airtable. '+(e.message||'Verifica tu sesión y airtable-sync.');if(manual)toast('No se pudo actualizar. Revisa el mensaje del panel.')}
+
+ }catch(e){
+  console.error('Airtable sync:',e);
+  if(status)status.textContent='No se pudo actualizar Airtable. '+(e.message||'Verifica tu sesión y airtable-sync.');
+  if(manual)toast('No se pudo actualizar. Revisa el mensaje del panel.');
+ }
 }
+
 filterConditions=function(){renderConditions()};
 applyLoanFilters=function(){
  let q=(document.getElementById('loanSearch')?.value||'').toLowerCase(),st=document.getElementById('loanStatus')?.value||'';
